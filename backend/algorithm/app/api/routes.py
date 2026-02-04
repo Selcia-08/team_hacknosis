@@ -122,9 +122,101 @@ async def calculate_assignments_from_ids(
     db, weather_svc, cache = services
     
     try:
-        # Fetch jobs by IDs
-        all_jobs = await db.get_pending_jobs()
-        selected_jobs = [job for job in all_jobs if job.id in request.job_ids]
+        # Fetch jobs and drivers - use mock data if database not available
+        if db and db.pool:
+            # Fetch jobs by IDs from database
+            all_jobs = await db.get_pending_jobs()
+            selected_jobs = [job for job in all_jobs if job.id in request.job_ids]
+            
+            # Fetch drivers by IDs from database
+            all_persons = await db.get_all_delivery_persons()
+            selected_persons = [person for person in all_persons if person.id in request.driver_ids]
+        else:
+            # Use mock data for testing
+            from app.models.schemas import DeliveryJob, DeliveryPerson, Location, PropertyType, AssignmentStatus
+            from datetime import time, timedelta
+            
+            # Mock jobs
+            all_mock_jobs = [
+                DeliveryJob(
+                    id="job-001",
+                    packages=15,
+                    destination=Location(latitude=40.7589, longitude=-73.9851, address="123 Main St"),
+                    property_type=PropertyType.HOUSE,
+                    route_distance=5.2,
+                    estimated_time=45,
+                    route_difficulty=0.4,
+                    priority=4,
+                    status=AssignmentStatus.PENDING
+                ),
+                DeliveryJob(
+                    id="job-002",
+                    packages=22,
+                    destination=Location(latitude=40.7505, longitude=-73.9934, address="456 Oak Ave"),
+                    property_type=PropertyType.APARTMENT,
+                    route_distance=8.1,
+                    estimated_time=65,
+                    route_difficulty=0.7,
+                    priority=5,
+                    status=AssignmentStatus.PENDING
+                ),
+                DeliveryJob(
+                    id="job-003",
+                    packages=10,
+                    destination=Location(latitude=40.7282, longitude=-74.0776, address="789 Pine Rd"),
+                    property_type=PropertyType.HOUSE,
+                    route_distance=3.5,
+                    estimated_time=30,
+                    route_difficulty=0.3,
+                    priority=3,
+                    status=AssignmentStatus.PENDING
+                ),
+            ]
+            selected_jobs = [job for job in all_mock_jobs if job.id in request.job_ids]
+            
+            # Mock drivers
+            all_mock_persons = [
+                DeliveryPerson(
+                    id="driver-001",
+                    name="Alice Johnson",
+                    experience_level=8,
+                    max_capacity=30,
+                    current_location=Location(latitude=40.7128, longitude=-74.0060),
+                    shift_start=time(8, 0),
+                    shift_end=time(17, 0),
+                    burnout_score=0.45,
+                    performance_rating=0.85,
+                    current_load=0,
+                    is_available=True
+                ),
+                DeliveryPerson(
+                    id="driver-002",
+                    name="Bob Smith",
+                    experience_level=6,
+                    max_capacity=30,
+                    current_location=Location(latitude=40.7580, longitude=-73.9855),
+                    shift_start=time(8, 0),
+                    shift_end=time(17, 0),
+                    burnout_score=0.62,
+                    performance_rating=0.78,
+                    current_load=5,
+                    is_available=True
+                ),
+                DeliveryPerson(
+                    id="driver-003",
+                    name="Carol Davis",
+                    experience_level=9,
+                    max_capacity=35,
+                    current_location=Location(latitude=40.7489, longitude=-73.9680),
+                    shift_start=time(9, 0),
+                    shift_end=time(18, 0),
+                    burnout_score=0.28,
+                    performance_rating=0.92,
+                    current_load=0,
+                    is_available=True
+                ),
+            ]
+            selected_persons = [person for person in all_mock_persons if person.id in request.driver_ids]
         
         if not selected_jobs:
             return AssignmentResponse(
@@ -132,10 +224,6 @@ async def calculate_assignments_from_ids(
                 unassigned_jobs=request.job_ids,
                 computation_time_ms=0.0
             )
-        
-        # Fetch drivers by IDs
-        all_persons = await db.get_all_delivery_persons()
-        selected_persons = [person for person in all_persons if person.id in request.driver_ids]
         
         if not selected_persons:
             return AssignmentResponse(
@@ -151,10 +239,11 @@ async def calculate_assignments_from_ids(
         
         # Calculate fairness metrics for selected persons
         fairness_metrics_map = {}
-        for person in selected_persons:
-            metrics = await db.calculate_fairness_metrics(person.id)
-            if metrics:
-                fairness_metrics_map[person.id] = metrics
+        if db and db.pool:
+            for person in selected_persons:
+                metrics = await db.calculate_fairness_metrics(person.id)
+                if metrics:
+                    fairness_metrics_map[person.id] = metrics
         
         # Create algorithm instance with custom weights if provided
         from app.models.schemas import AlgorithmWeights
@@ -408,13 +497,61 @@ async def get_pending_jobs(services=Depends(get_services)) -> Dict[str, Any]:
     db, _, _ = services
     
     try:
-        jobs = await db.get_pending_jobs()
+        # Try to get jobs from database
+        if db and db.pool:
+            jobs = await db.get_pending_jobs()
+        else:
+            # Return mock data for testing
+            from app.models.schemas import DeliveryJob, Location, PropertyType, AssignmentStatus
+            from datetime import datetime, timedelta
+            
+            jobs = [
+                DeliveryJob(
+                    id="job-001",
+                    packages=15,
+                    destination=Location(latitude=40.7589, longitude=-73.9851, address="123 Main St, New York, NY"),
+                    property_type=PropertyType.HOUSE,
+                    route_distance=5.2,
+                    estimated_time=45,
+                    route_difficulty=0.4,
+                    priority=4,
+                    time_window_start=datetime.utcnow() + timedelta(hours=2),
+                    time_window_end=datetime.utcnow() + timedelta(hours=8),
+                    status=AssignmentStatus.PENDING
+                ),
+                DeliveryJob(
+                    id="job-002",
+                    packages=22,
+                    destination=Location(latitude=40.7505, longitude=-73.9934, address="456 Oak Ave, New York, NY"),
+                    property_type=PropertyType.APARTMENT,
+                    route_distance=8.1,
+                    estimated_time=65,
+                    route_difficulty=0.7,
+                    priority=5,
+                    time_window_start=datetime.utcnow() + timedelta(hours=1),
+                    time_window_end=datetime.utcnow() + timedelta(hours=6),
+                    status=AssignmentStatus.PENDING
+                ),
+                DeliveryJob(
+                    id="job-003",
+                    packages=10,
+                    destination=Location(latitude=40.7282, longitude=-74.0776, address="789 Pine Rd, New York, NY"),
+                    property_type=PropertyType.HOUSE,
+                    route_distance=3.5,
+                    estimated_time=30,
+                    route_difficulty=0.3,
+                    priority=3,
+                    time_window_start=datetime.utcnow() + timedelta(hours=3),
+                    time_window_end=datetime.utcnow() + timedelta(hours=9),
+                    status=AssignmentStatus.PENDING
+                ),
+            ]
         
         # Convert to response format
         jobs_data = [
             {
                 'id': job.id,
-                'job_number': f"JOB-{job.id[:8].upper()}",
+                'job_number': f"JOB-{job.id.upper().replace('-', '')}",
                 'packages': job.packages,
                 'destination': {
                     'lat': job.destination.latitude,
@@ -449,29 +586,97 @@ async def get_available_drivers(services=Depends(get_services)) -> Dict[str, Any
     db, _, _ = services
     
     try:
-        persons = await db.get_all_delivery_persons()
-        
-        # Get fairness metrics for each driver
-        drivers_data = []
-        for person in persons:
-            fairness_metrics = await db.calculate_fairness_metrics(person.id)
+        # Try to get drivers from database
+        if db and db.pool:
+            persons = await db.get_all_delivery_persons()
             
-            drivers_data.append({
-                'id': person.id,
-                'employee_id': f"D-{person.id[:3].upper()}",
-                'name': person.name,
-                'experience_level': person.experience_level,
-                'max_capacity': person.max_capacity,
-                'current_packages': person.current_load,
-                'status': 'available' if person.is_available else 'unavailable',
-                'current_location': {
-                    'lat': person.current_location.latitude,
-                    'lon': person.current_location.longitude
-                },
-                'completed_deliveries_today': fairness_metrics.deliveries_today if fairness_metrics else 0,
-                'burnout_score': person.burnout_score,
-                'performance_rating': person.performance_rating
-            })
+            # Get fairness metrics for each driver
+            drivers_data = []
+            for person in persons:
+                fairness_metrics = await db.calculate_fairness_metrics(person.id)
+                
+                drivers_data.append({
+                    'id': person.id,
+                    'employee_id': f"D-{person.id[:3].upper()}",
+                    'name': person.name,
+                    'experience_level': person.experience_level,
+                    'max_capacity': person.max_capacity,
+                    'current_packages': person.current_load,
+                    'status': 'available' if person.is_available else 'unavailable',
+                    'current_location': {
+                        'lat': person.current_location.latitude,
+                        'lon': person.current_location.longitude
+                    },
+                    'completed_deliveries_today': fairness_metrics.deliveries_today if fairness_metrics else 0,
+                    'burnout_score': person.burnout_score,
+                    'performance_rating': person.performance_rating
+                })
+        else:
+            # Return mock data for testing
+            from app.models.schemas import DeliveryPerson, Location
+            from datetime import time
+            
+            mock_persons = [
+                DeliveryPerson(
+                    id="driver-001",
+                    name="Alice Johnson",
+                    experience_level=8,
+                    max_capacity=30,
+                    current_location=Location(latitude=40.7128, longitude=-74.0060),
+                    shift_start=time(8, 0),
+                    shift_end=time(17, 0),
+                    burnout_score=0.45,
+                    performance_rating=0.85,
+                    current_load=0,
+                    is_available=True
+                ),
+                DeliveryPerson(
+                    id="driver-002",
+                    name="Bob Smith",
+                    experience_level=6,
+                    max_capacity=30,
+                    current_location=Location(latitude=40.7580, longitude=-73.9855),
+                    shift_start=time(8, 0),
+                    shift_end=time(17, 0),
+                    burnout_score=0.62,
+                    performance_rating=0.78,
+                    current_load=5,
+                    is_available=True
+                ),
+                DeliveryPerson(
+                    id="driver-003",
+                    name="Carol Davis",
+                    experience_level=9,
+                    max_capacity=35,
+                    current_location=Location(latitude=40.7489, longitude=-73.9680),
+                    shift_start=time(9, 0),
+                    shift_end=time(18, 0),
+                    burnout_score=0.28,
+                    performance_rating=0.92,
+                    current_load=0,
+                    is_available=True
+                ),
+            ]
+            
+            drivers_data = [
+                {
+                    'id': person.id,
+                    'employee_id': f"D-{person.id.upper().replace('-', '')[:3]}",
+                    'name': person.name,
+                    'experience_level': person.experience_level,
+                    'max_capacity': person.max_capacity,
+                    'current_packages': person.current_load,
+                    'status': 'available' if person.is_available else 'unavailable',
+                    'current_location': {
+                        'lat': person.current_location.latitude,
+                        'lon': person.current_location.longitude
+                    },
+                    'completed_deliveries_today': [12, 15, 8][i] if i < 3 else 0,
+                    'burnout_score': person.burnout_score,
+                    'performance_rating': person.performance_rating
+                }
+                for i, person in enumerate(mock_persons)
+            ]
         
         return {'drivers': drivers_data}
         
