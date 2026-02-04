@@ -218,6 +218,15 @@ class AssignmentResponse(BaseModel):
     fairness_summary: Optional[Dict[str, Any]] = None
 
 
+class CalculatorAssignmentRequest(BaseModel):
+    """Request from assignment calculator with job/driver IDs and weights"""
+    job_ids: List[str]
+    driver_ids: List[str]
+    weights: Optional[Dict[str, float]] = None
+    optimization_method: str = Field(default="greedy", description="greedy or hungarian")
+    include_weather: bool = Field(default=True)
+
+
 class BatchAssignmentRequest(BaseModel):
     """Request for batch assignment of all pending jobs"""
     include_weather: bool = Field(default=True)
