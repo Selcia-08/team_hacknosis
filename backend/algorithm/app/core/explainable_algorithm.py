@@ -3,7 +3,7 @@ Explainable AI system for the Fair Dispatch System.
 Provides transparency and natural language explanations for all decisions.
 """
 
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Any
 from datetime import datetime, timedelta
 import statistics
 
@@ -28,7 +28,7 @@ class ExplainableAI:
         assignment: Assignment,
         all_assignments: List[Assignment],
         fairness_metrics: FairnessMetrics
-    ) -> Dict[str, any]:
+    ) -> Dict[str, Any]:
         """
         Generate comprehensive explanation for a driver's assignment.
         
@@ -72,7 +72,7 @@ class ExplainableAI:
         
         return " Additionally, " + ". ".join(reasons[1:]) + "." if len(reasons) > 1 else reasons[0]
 
-    def _explain_fairness_standing(self, fairness_metrics: FairnessMetrics) -> Dict[str, any]:
+    def _explain_fairness_standing(self, fairness_metrics: FairnessMetrics) -> Dict[str, Any]:
         """Explain driver's fairness standing"""
         return {
             'your_deliveries_today': fairness_metrics.deliveries_today,
@@ -81,7 +81,7 @@ class ExplainableAI:
             'team_difficulty_average': round(fairness_metrics.team_avg_difficulty, 2),
             'fairness_score': round(fairness_metrics.fairness_score, 2),
             'status': self._get_fairness_status(fairness_metrics),
-            'explanation': assignment.explanation.fairness_context
+            'explanation': fairness_metrics.driver_name + "'s fairness standing"
         }
 
     def _get_fairness_status(self, fairness_metrics: FairnessMetrics) -> str:
@@ -97,7 +97,7 @@ class ExplainableAI:
         else:
             return "Normal - Standard workload"
 
-    def _explain_scores(self, score_breakdown) -> List[Dict[str, any]]:
+    def _explain_scores(self, score_breakdown) -> List[Dict[str, Any]]:
         """Explain individual score components"""
         score_explanations = [
             {
@@ -276,7 +276,7 @@ class ExplainableAI:
         assignment: Assignment,
         contest_reason: str,
         fairness_metrics: FairnessMetrics
-    ) -> Dict[str, any]:
+    ) -> Dict[str, Any]:
         """
         Review a contested assignment and provide explanation.
         
