@@ -5,6 +5,13 @@
 import { Driver, FairnessMetrics, WorkloadHistory } from '@/types/driver';
 import { Assignment, Job } from '@/types/assignment';
 import { FairnessReport, TeamDistribution } from '@/types/fairness';
+import { 
+  FairnessSummary, 
+  KPIMetrics, 
+  WorkloadDistribution, 
+  DriverDetail, 
+  Alert 
+} from '@/types/admin';
 
 export const mockDrivers: Driver[] = [
   {
@@ -171,5 +178,129 @@ export const mockTeamDistribution: TeamDistribution[] = [
     difficulty: 0.7,
     fairness_score: 90,
     status: 'average',
+  },
+];
+
+// Admin Dashboard Mock Data
+export const mockFairnessSummary: FairnessSummary = {
+  overall_score: 94,
+  gini_coefficient: 0.24,
+  status: 'fair',
+  description: 'All driver workloads are within acceptable deviation limits.',
+  timestamp: new Date().toISOString(),
+};
+
+export const mockKPIMetrics: KPIMetrics = {
+  total_drivers: 120,
+  active_drivers: 18,
+  active_routes: 95,
+  pending_routes: 12,
+  avg_packages_per_driver: 42,
+  package_trend: 8,
+  burnout_risk_count: 7,
+};
+
+export const mockWorkloadDistribution: WorkloadDistribution[] = [
+  { driver_id: 'D1', driver_name: 'Sarah Johnson', workload_score: 62, status: 'normal', package_count: 42 },
+  { driver_id: 'D2', driver_name: 'Mike Chen', workload_score: 45, status: 'normal', package_count: 35 },
+  { driver_id: 'D3', driver_name: 'Lisa Brown', workload_score: 88, status: 'heavy', package_count: 58 },
+  { driver_id: 'D4', driver_name: 'David Martinez', workload_score: 35, status: 'light', package_count: 28 },
+  { driver_id: 'D5', driver_name: 'Emily Davis', workload_score: 71, status: 'heavy', package_count: 48 },
+  { driver_id: 'D6', driver_name: 'James Wilson', workload_score: 52, status: 'normal', package_count: 40 },
+  { driver_id: 'D7', driver_name: 'Anna Taylor', workload_score: 65, status: 'normal', package_count: 44 },
+  { driver_id: 'D8', driver_name: 'Robert Moore', workload_score: 42, status: 'normal', package_count: 34 },
+  { driver_id: 'D9', driver_name: 'Jennifer Lee', workload_score: 78, status: 'heavy', package_count: 52 },
+  { driver_id: 'D10', driver_name: 'William Garcia', workload_score: 38, status: 'light', package_count: 30 },
+];
+
+export const mockDriverDetails: DriverDetail[] = [
+  {
+    driver_id: 'D1',
+    driver_name: 'Sarah Johnson',
+    employee_id: 'EMP-001',
+    assigned_route: 'R23',
+    package_count: 42,
+    workload_score: 62,
+    burnout_risk: 'low',
+    fairness_status: 'balanced',
+  },
+  {
+    driver_id: 'D2',
+    driver_name: 'Mike Chen',
+    employee_id: 'EMP-002',
+    assigned_route: 'R45',
+    package_count: 35,
+    workload_score: 45,
+    burnout_risk: 'low',
+    fairness_status: 'light',
+  },
+  {
+    driver_id: 'D3',
+    driver_name: 'Lisa Brown',
+    employee_id: 'EMP-003',
+    assigned_route: 'R18',
+    package_count: 58,
+    workload_score: 88,
+    burnout_risk: 'high',
+    fairness_status: 'heavy',
+  },
+  {
+    driver_id: 'D4',
+    driver_name: 'David Martinez',
+    employee_id: 'EMP-004',
+    assigned_route: 'R67',
+    package_count: 28,
+    workload_score: 35,
+    burnout_risk: 'low',
+    fairness_status: 'light',
+  },
+  {
+    driver_id: 'D5',
+    driver_name: 'Emily Davis',
+    employee_id: 'EMP-005',
+    assigned_route: 'R89',
+    package_count: 48,
+    workload_score: 71,
+    burnout_risk: 'medium',
+    fairness_status: 'heavy',
+  },
+];
+
+export const mockAlerts: Alert[] = [
+  {
+    id: 'alert-1',
+    type: 'warning',
+    title: 'Driver Nearing Burnout',
+    message: 'Driver D3 (Lisa Brown) is nearing burnout with 85% workload',
+    timestamp: new Date(Date.now() - 1000 * 60 * 15).toISOString(),
+    actionable: true,
+    read: false,
+  },
+  {
+    id: 'alert-2',
+    type: 'info',
+    title: 'Fairness Stable',
+    message: 'Overall fairness score maintained at 94% today',
+    timestamp: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
+    actionable: false,
+    read: false,
+  },
+  {
+    id: 'alert-3',
+    type: 'critical',
+    title: 'Emergency Reassignment Needed',
+    message: '3 drivers exceeded maximum hours, immediate reassignment required',
+    timestamp: new Date(Date.now() - 1000 * 60 * 5).toISOString(),
+    actionable: true,
+    read: false,
+  },
+  {
+    id: 'alert-4',
+    type: 'success',
+    title: 'Fairness Improved',
+    message: 'Team fairness improved from 87% to 94% after last assignment',
+    timestamp: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
+    actionable: false,
+    read: true,
   },
 ];
