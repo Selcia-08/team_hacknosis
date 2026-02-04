@@ -66,7 +66,8 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
   const circumference = 2 * Math.PI * 90;
   const strokeDashoffset = circumference - (animatedScore / 100) * circumference;
 
-  // Calculate standard deviation (mock for now)
+  // Calculate standard deviation (placeholder - should be calculated from actual data)
+  // TODO: Replace with actual standard deviation calculation from driver workload data
   const standardDeviation = (giniCoefficient * 10).toFixed(1);
 
   return (
@@ -175,7 +176,7 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
                   className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:border-white/50 backdrop-blur-sm"
                 >
                   <TrendingUp className="mr-2 h-4 w-4" />
-                  📊 View Detailed Team Analytics
+                  View Detailed Team Analytics
                 </Button>
               </Link>
             </motion.div>

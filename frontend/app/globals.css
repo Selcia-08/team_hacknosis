@@ -92,6 +92,7 @@
   
   /* Card Padding */
   --card-padding: 24px;
+  --card-height-driver: 100px;
 }
 
 @theme inline {

@@ -20,8 +20,9 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
       case 'normal':
         return '#10B981'; // Green (Balanced)
       case 'heavy':
-      case 'overload':
         return '#EF4444'; // Red
+      case 'overload':
+        return '#DC2626'; // Dark Red
       default:
         return '#6B7280'; // Gray
     }
@@ -101,6 +102,7 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
                     className="h-full flex items-center justify-start px-3 text-white text-xs font-semibold"
                     style={{ backgroundColor: item.color }}
                   >
+                    {/* Only show percentage label if bar is wide enough */}
                     {item.percentage > 10 && `${item.percentage}%`}
                   </motion.div>
                 </div>
