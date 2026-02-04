@@ -20,18 +20,30 @@ export function AnonymousDriverList({ data }: AnonymousDriverListProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState<string>('all');
 
-  // Map driver data to anonymized format
-  const anonymizedDrivers = data.map((driver, index) => ({
-    driverId: driver.driver_id,
-    anonymizedId: `Driver #${driver.driver_id}`,
-    status: driver.fairness_status === 'balanced' 
-      ? 'available' 
-      : driver.fairness_status === 'heavy' 
-      ? 'busy' 
-      : 'available' as 'available' | 'busy' | 'offline',
-    statusText: driver.assigned_route ? 'On Route' : 'Available',
-    loadLevel: driver.fairness_status as 'light' | 'balanced' | 'heavy',
-  }));
+  // Map driver data to anonymized format with better status mapping
+  const anonymizedDrivers = data.map((driver, index) => {
+    let status: 'available' | 'busy' | 'offline';
+    
+    // Map fairness_status to driver availability status
+    switch (driver.fairness_status) {
+      case 'heavy':
+        status = 'busy';
+        break;
+      case 'balanced':
+      case 'light':
+      default:
+        status = 'available';
+        break;
+    }
+
+    return {
+      driverId: driver.driver_id,
+      anonymizedId: `Driver #${driver.driver_id}`,
+      status,
+      statusText: driver.assigned_route ? 'On Route' : 'Available',
+      loadLevel: driver.fairness_status as 'light' | 'balanced' | 'heavy',
+    };
+  });
 
   const filteredDrivers = anonymizedDrivers.filter((driver) => {
     const matchesSearch = 
@@ -125,10 +137,6 @@ export function AnonymousDriverList({ data }: AnonymousDriverListProps) {
               <span className="flex items-center gap-2">
                 <span className="text-lg">🟡</span>
                 <span>Busy: {anonymizedDrivers.filter(d => d.status === 'busy').length}</span>
-              </span>
-              <span className="flex items-center gap-2">
-                <span className="text-lg">🔴</span>
-                <span>Offline: {anonymizedDrivers.filter(d => d.status === 'offline').length}</span>
               </span>
             </div>
           </div>

@@ -27,26 +27,35 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
     }
   };
 
-  const averageWorkload = data.reduce((sum, d) => sum + d.workload_score, 0) / data.length;
+  // Handle empty data
+  const averageWorkload = data.length > 0 
+    ? data.reduce((sum, d) => sum + d.workload_score, 0) / data.length 
+    : 0;
 
-  // Create distribution data grouped by status
+  // Calculate distribution data efficiently
+  const lightDrivers = data.filter(d => d.status === 'light');
+  const normalDrivers = data.filter(d => d.status === 'normal');
+  const heavyDrivers = data.filter(d => d.status === 'heavy' || d.status === 'overload');
+  
+  const totalDrivers = data.length || 1; // Avoid division by zero
+
   const distributionData = [
     {
       name: 'Light Load',
-      count: data.filter(d => d.status === 'light').length,
-      percentage: Math.round((data.filter(d => d.status === 'light').length / data.length) * 100),
+      count: lightDrivers.length,
+      percentage: Math.round((lightDrivers.length / totalDrivers) * 100),
       color: '#3B82F6',
     },
     {
       name: 'Balanced',
-      count: data.filter(d => d.status === 'normal').length,
-      percentage: Math.round((data.filter(d => d.status === 'normal').length / data.length) * 100),
+      count: normalDrivers.length,
+      percentage: Math.round((normalDrivers.length / totalDrivers) * 100),
       color: '#10B981',
     },
     {
       name: 'Heavy Load',
-      count: data.filter(d => d.status === 'heavy' || d.status === 'overload').length,
-      percentage: Math.round((data.filter(d => d.status === 'heavy' || d.status === 'overload').length / data.length) * 100),
+      count: heavyDrivers.length,
+      percentage: Math.round((heavyDrivers.length / totalDrivers) * 100),
       color: '#F59E0B',
     },
   ];

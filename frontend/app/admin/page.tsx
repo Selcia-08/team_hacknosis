@@ -109,7 +109,7 @@ export default function AdminDashboard() {
                 icon={Users}
                 label="Active Drivers"
                 value={mockKPIMetrics.active_drivers}
-                subtext={`${mockKPIMetrics.total_drivers - mockKPIMetrics.active_drivers} available`}
+                subtext={`${mockKPIMetrics.total_drivers - mockKPIMetrics.active_drivers} not on route`}
                 delay={0.1}
               />
               <KPICard

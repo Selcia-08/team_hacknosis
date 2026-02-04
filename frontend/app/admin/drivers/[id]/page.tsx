@@ -20,6 +20,20 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
+// Helper function to get driver status display
+function getDriverStatusDisplay(fairnessStatus: string): string {
+  switch (fairnessStatus) {
+    case 'balanced':
+      return '🟢 Available';
+    case 'heavy':
+      return '🟡 Busy';
+    case 'light':
+      return '🟢 Available';
+    default:
+      return '🟢 Available';
+  }
+}
+
 export default function DriverDetailPage({ params }: Props) {
   const resolvedParams = use(params);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -113,7 +127,7 @@ export default function DriverDetailPage({ params }: Props) {
                     </div>
                     <div className="flex items-center gap-3">
                       <Badge variant="default" className="px-4 py-2 text-base">
-                        {driver.fairness_status === 'balanced' ? '🟢 Available' : driver.fairness_status === 'heavy' ? '🟡 Busy' : '🟢 Available'}
+                        {getDriverStatusDisplay(driver.fairness_status)}
                       </Badge>
                       {driver.assigned_route && (
                         <Badge variant="info" className="px-4 py-2 text-base">
