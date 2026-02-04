@@ -14,7 +14,8 @@ The Fair Dispatch System is a comprehensive solution for assigning delivery rout
 ✅ **Burnout Prevention**: Automatic detection and recovery mode  
 ✅ **Weather Adaptation**: Matches driver experience with weather conditions  
 ✅ **Driver Transparency**: Drivers can view their fairness score and contest assignments  
-✅ **Team Dashboard**: Real-time fairness metrics and recommendations
+✅ **Team Dashboard**: Real-time fairness metrics and recommendations  
+✅ **Interactive Dashboard**: Modern web interface with real-time updates
 
 ## Quick Start
 
@@ -37,6 +38,29 @@ curl http://localhost:8000/health
 # View API docs
 open http://localhost:8000/docs
 ```
+
+### Frontend Dashboard
+
+```bash
+# Navigate to frontend
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Access dashboard
+open http://localhost:3000
+```
+
+The dashboard provides:
+- **Driver Dashboard** (`/driver/:id`) - Personal assignments and fairness scores
+- **Team Dashboard** (`/team`) - Team-wide fairness metrics and distribution
+- **Assignment Calculator** (`/assignments/calculate`) - Interactive assignment tool
+- **Analytics** (`/analytics`) - Performance trends and insights
+- **System Monitoring** (`/monitoring`) - Service health and metrics
 
 ### Local Development
 
@@ -123,9 +147,20 @@ fair-dispatch/
 │   │   └── requirements.txt
 │   └── database/
 │       └── schema.sql
+├── frontend/                   # Next.js Dashboard
+│   ├── app/                   # Pages (driver, team, analytics)
+│   ├── components/            # React components
+│   ├── services/              # API client
+│   ├── types/                 # TypeScript definitions
+│   └── utils/                 # Utilities & helpers
 ├── docker-compose.yml
 ├── Dockerfile.algorithm
 └── docs/
+    ├── ALGORITHM.md           # Algorithm details
+    ├── FAIRNESS.md            # Fairness methodology
+    ├── API.md                 # API reference
+    ├── DASHBOARD.md           # Dashboard documentation
+    └── UI_DESIGN.md           # UI design system
 ```
 
 ## Performance
