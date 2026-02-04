@@ -150,6 +150,22 @@ class Assignment(BaseModel):
     contest_reason: Optional[str] = None
 
 
+class OptimizationAssignment(BaseModel):
+    """Assignment result for optimization model"""
+    job_id: str
+    person_id: str
+    score: float = Field(..., ge=0, le=1)
+
+
+class OptimizationResult(BaseModel):
+    """Optimization result summary"""
+    assignments: List[OptimizationAssignment]
+    unassigned_jobs: List[str]
+    objective_value: float = Field(..., ge=0)
+    algorithm: str
+    computation_time_ms: float = Field(..., ge=0)
+
+
 # ============================================================================
 # Fairness and Workload Models
 # ============================================================================
