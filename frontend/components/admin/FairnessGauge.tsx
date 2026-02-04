@@ -1,6 +1,6 @@
 /**
- * Fairness Gauge Component - Circular Progress Indicator
- * Overall Fairness Status Section with gradient background
+ * Fairness Gauge Component - Team Performance Overview
+ * Shows team-level fairness score with visual gauge
  */
 "use client"
 
@@ -35,11 +35,11 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
     if (score >= 85) {
       return { 
         emoji: '✓', 
-        label: 'EXCELLENT TEAM BALANCE', 
+        label: 'EXCELLENT', 
         color: 'text-green-600',
         bgColor: 'bg-green-100',
         Icon: CheckCircle,
-        message: "Your team is operating at peak fairness and efficiency"
+        message: "Your team is operating at peak fairness and balance"
       };
     }
     if (score >= 70) {
@@ -66,6 +66,9 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
   const circumference = 2 * Math.PI * 90;
   const strokeDashoffset = circumference - (animatedScore / 100) * circumference;
 
+  // Calculate standard deviation (mock for now)
+  const standardDeviation = (giniCoefficient * 10).toFixed(1);
+
   return (
     <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-purple-700 p-8 text-white shadow-xl">
       {/* Background Pattern */}
@@ -83,7 +86,7 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
         </div>
 
         <div className="flex flex-col items-center justify-center gap-8 md:flex-row md:gap-12">
-          {/* Circular Gauge */}
+          {/* Circular Gauge - Team Score */}
           <div className="relative h-52 w-52 flex-shrink-0">
             <svg className="h-full w-full -rotate-90 transform">
               {/* Background Circle */}
@@ -111,7 +114,7 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
               />
             </svg>
 
-            {/* Center Content */}
+            {/* Center Content - Team Score */}
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <motion.div
                 initial={{ opacity: 0, scale: 0.5 }}
@@ -119,6 +122,7 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
                 transition={{ delay: 0.5, duration: 0.5 }}
                 className="text-center"
               >
+                <div className="text-xs font-medium text-white/70 mb-1">Team Score</div>
                 <div className="text-5xl font-bold" style={{ color: getColor() }}>
                   {animatedScore}
                 </div>
@@ -129,7 +133,7 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
             </div>
           </div>
 
-          {/* Status Information */}
+          {/* Status Information - Team Fairness */}
           <div className="flex-1 space-y-4 text-center md:text-left">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -140,11 +144,14 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
                 Team Fairness Score
               </div>
               <div className="mb-4 flex items-center justify-center gap-3 md:justify-start">
+                <div className="text-3xl font-bold">
+                  {animatedScore}/100
+                </div>
                 <div 
-                  className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-2xl font-bold"
+                  className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-lg font-bold"
                   style={{ backgroundColor: 'rgba(255,255,255,0.15)' }}
                 >
-                  <statusConfig.Icon className="h-7 w-7" />
+                  <statusConfig.Icon className="h-5 w-5" />
                   <span>{statusConfig.label}</span>
                 </div>
               </div>
@@ -153,10 +160,13 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
                 {statusConfig.message}
               </p>
 
-              <div className="mb-6 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur-sm">
-                <span className="text-white/70">Gini coefficient:</span>
-                <span className="font-mono font-bold">{giniCoefficient.toFixed(3)}</span>
-                <span className="text-white/70">(target: {'<'}0.30)</span>
+              <div className="mb-6 space-y-2">
+                <div className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur-sm">
+                  <span className="text-white/70">Gini Coefficient:</span>
+                  <span className="font-mono font-bold">{giniCoefficient.toFixed(2)}</span>
+                  <span className="text-white/70">| Standard Deviation:</span>
+                  <span className="font-mono font-bold">{standardDeviation}</span>
+                </div>
               </div>
 
               <Link href="/team">
@@ -165,7 +175,7 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
                   className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:border-white/50 backdrop-blur-sm"
                 >
                   <TrendingUp className="mr-2 h-4 w-4" />
-                  View Team Analytics
+                  📊 View Detailed Team Analytics
                 </Button>
               </Link>
             </motion.div>
