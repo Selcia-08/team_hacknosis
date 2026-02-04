@@ -1,10 +1,14 @@
 /**
  * Fairness Gauge Component - Circular Progress Indicator
+ * Overall Fairness Status Section with gradient background
  */
 "use client"
 
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { TrendingUp, CheckCircle, AlertTriangle, XCircle } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import Link from 'next/link';
 
 interface FairnessGaugeProps {
   score: number; // 0-100
@@ -22,20 +26,40 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
   }, [score]);
 
   const getColor = () => {
-    if (score >= 81) return '#10B981'; // Green
-    if (score >= 61) return '#F59E0B'; // Yellow/Orange
-    return '#EF4444'; // Red
+    if (score >= 85) return '#10B981'; // Green - Excellent
+    if (score >= 70) return '#F59E0B'; // Yellow - Needs Review
+    return '#EF4444'; // Red - Unfair
   };
 
   const getStatusConfig = () => {
-    switch (status) {
-      case 'fair':
-        return { emoji: '🟢', label: 'Fair', color: 'text-green-600' };
-      case 'needs_review':
-        return { emoji: '🟡', label: 'Needs Review', color: 'text-yellow-600' };
-      case 'unfair':
-        return { emoji: '🔴', label: 'Unfair', color: 'text-red-600' };
+    if (score >= 85) {
+      return { 
+        emoji: '✓', 
+        label: 'EXCELLENT', 
+        color: 'text-green-600',
+        bgColor: 'bg-green-100',
+        Icon: CheckCircle,
+        message: "Your team's workload distribution is highly balanced."
+      };
     }
+    if (score >= 70) {
+      return { 
+        emoji: '⚠', 
+        label: 'NEEDS REVIEW', 
+        color: 'text-yellow-600',
+        bgColor: 'bg-yellow-100',
+        Icon: AlertTriangle,
+        message: "Some drivers may have heavier loads than others."
+      };
+    }
+    return { 
+      emoji: '✗', 
+      label: 'UNFAIR', 
+      color: 'text-red-600',
+      bgColor: 'bg-red-100',
+      Icon: XCircle,
+      message: "Significant workload imbalance detected. Action required."
+    };
   };
 
   const statusConfig = getStatusConfig();
@@ -43,71 +67,111 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
   const strokeDashoffset = circumference - (animatedScore / 100) * circumference;
 
   return (
-    <div className="flex flex-col items-center justify-center p-8">
-      {/* Circular Gauge */}
-      <div className="relative h-64 w-64">
-        <svg className="h-full w-full -rotate-90 transform">
-          {/* Background Circle */}
-          <circle
-            cx="128"
-            cy="128"
-            r="90"
-            stroke="currentColor"
-            strokeWidth="20"
-            fill="none"
-            className="text-gray-200 dark:text-gray-800"
-          />
-          {/* Progress Circle */}
-          <motion.circle
-            cx="128"
-            cy="128"
-            r="90"
-            stroke={getColor()}
-            strokeWidth="20"
-            fill="none"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            initial={{ strokeDashoffset: circumference }}
-            animate={{ strokeDashoffset }}
-            transition={{ duration: 1.5, ease: 'easeInOut' }}
-          />
-        </svg>
-
-        {/* Center Content */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-            className="text-center"
-          >
-            <div className="text-5xl font-bold" style={{ color: getColor() }}>
-              {animatedScore}%
-            </div>
-            <div className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-              Fairness Score
-            </div>
-          </motion.div>
-        </div>
+    <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-purple-700 p-8 text-white shadow-xl">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0" style={{
+          backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)',
+          backgroundSize: '32px 32px'
+        }}></div>
       </div>
 
-      {/* Status Indicator */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8, duration: 0.5 }}
-        className="mt-6 text-center"
-      >
-        <div className={`text-2xl font-semibold ${statusConfig.color}`}>
-          {statusConfig.emoji} {statusConfig.label}
+      {/* Content */}
+      <div className="relative">
+        <div className="mb-6 text-center">
+          <h2 className="text-2xl font-bold tracking-wide">OVERALL FAIRNESS STATUS</h2>
         </div>
-        <p className="mt-3 max-w-md text-sm text-gray-600 dark:text-gray-400">
-          {description}
-        </p>
-        <p className="mt-2 text-sm font-medium text-gray-700 dark:text-gray-300">
-          Gini Coefficient: {giniCoefficient.toFixed(3)}
-        </p>
-      </motion.div>
+
+        <div className="flex flex-col items-center justify-center gap-8 md:flex-row md:gap-12">
+          {/* Circular Gauge */}
+          <div className="relative h-52 w-52 flex-shrink-0">
+            <svg className="h-full w-full -rotate-90 transform">
+              {/* Background Circle */}
+              <circle
+                cx="104"
+                cy="104"
+                r="90"
+                stroke="rgba(255,255,255,0.2)"
+                strokeWidth="20"
+                fill="none"
+              />
+              {/* Progress Circle */}
+              <motion.circle
+                cx="104"
+                cy="104"
+                r="90"
+                stroke={getColor()}
+                strokeWidth="20"
+                fill="none"
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                initial={{ strokeDashoffset: circumference }}
+                animate={{ strokeDashoffset }}
+                transition={{ duration: 1.5, ease: 'easeOut' }}
+              />
+            </svg>
+
+            {/* Center Content */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.5, duration: 0.5 }}
+                className="text-center"
+              >
+                <div className="text-5xl font-bold" style={{ color: getColor() }}>
+                  {animatedScore}
+                </div>
+                <div className="mt-1 text-sm font-medium text-white/80">
+                  / 100
+                </div>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Status Information */}
+          <div className="flex-1 space-y-4 text-center md:text-left">
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.6, duration: 0.5 }}
+            >
+              <div className="mb-2 text-sm font-medium uppercase tracking-wider text-white/70">
+                Fairness Score
+              </div>
+              <div className="mb-4 flex items-center justify-center gap-3 md:justify-start">
+                <div 
+                  className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-2xl font-bold"
+                  style={{ backgroundColor: 'rgba(255,255,255,0.15)' }}
+                >
+                  <statusConfig.Icon className="h-7 w-7" />
+                  <span>{statusConfig.label}</span>
+                </div>
+              </div>
+
+              <p className="mb-4 text-base leading-relaxed text-white/90">
+                {statusConfig.message}
+              </p>
+
+              <div className="mb-6 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur-sm">
+                <span className="text-white/70">Gini coefficient:</span>
+                <span className="font-mono font-bold">{giniCoefficient.toFixed(3)}</span>
+                <span className="text-white/70">(target: &lt;0.30)</span>
+              </div>
+
+              <Link href="/team">
+                <Button
+                  variant="outline"
+                  className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:border-white/50 backdrop-blur-sm"
+                >
+                  <TrendingUp className="mr-2 h-4 w-4" />
+                  View Detailed Report
+                </Button>
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

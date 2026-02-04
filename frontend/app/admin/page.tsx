@@ -1,5 +1,6 @@
 /**
  * Admin Dashboard - Main Page
+ * Fair Dispatch - Admin Control Center
  */
 "use client"
 
@@ -14,6 +15,7 @@ import { DriverTable } from '@/components/admin/DriverTable';
 import { RunDispatchButton } from '@/components/admin/RunDispatchButton';
 import { AlertFeed } from '@/components/admin/AlertFeed';
 import { SimulationPanel } from '@/components/admin/SimulationPanel';
+import { ActivityTimeline } from '@/components/admin/ActivityTimeline';
 import { Card } from '@/components/ui/Card';
 import {
   mockFairnessSummary,
@@ -77,25 +79,29 @@ export default function AdminDashboard() {
         {/* Main Content */}
         <main className="flex-1 p-6 lg:p-8">
           <div className="mx-auto max-w-[1600px] space-y-8">
-            {/* Page Title */}
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-                Operations Dashboard
-              </h1>
-              <p className="mt-2 text-gray-600 dark:text-gray-400">
-                Real-time monitoring and control of the Fair Dispatch System
-              </p>
+            {/* Page Header */}
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                  Admin Dashboard
+                </h1>
+                <p className="mt-2 text-gray-600 dark:text-gray-400">
+                  Monitor fairness and manage deliveries
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-sm text-gray-600 dark:text-gray-400">Last updated:</p>
+                <p className="text-sm font-medium text-gray-900 dark:text-white">2 mins ago</p>
+              </div>
             </div>
 
             {/* Section 1: Overall Fairness Status */}
-            <Card className="shadow-lg">
-              <FairnessGauge
-                score={mockFairnessSummary.overall_score}
-                giniCoefficient={mockFairnessSummary.gini_coefficient}
-                status={mockFairnessSummary.status}
-                description={mockFairnessSummary.description}
-              />
-            </Card>
+            <FairnessGauge
+              score={mockFairnessSummary.overall_score}
+              giniCoefficient={mockFairnessSummary.gini_coefficient}
+              status={mockFairnessSummary.status}
+              description={mockFairnessSummary.description}
+            />
 
             {/* Section 2: Key Metrics (KPI Cards) */}
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -134,7 +140,7 @@ export default function AdminDashboard() {
             {/* Section 3: Workload Distribution Chart */}
             <WorkloadChart data={mockWorkloadDistribution} />
 
-            {/* Section 4 & 7: Driver Table and Alerts Side by Side */}
+            {/* Section 4: Driver Table and Alerts Side by Side */}
             <div className="grid gap-6 lg:grid-cols-3">
               <div className="lg:col-span-2">
                 <DriverTable data={mockDriverDetails} />
@@ -144,14 +150,14 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            {/* Section 6: What-If Simulation Panel */}
+            {/* Section 5: What-If Simulation Panel & System Health */}
             <div className="grid gap-6 lg:grid-cols-3">
               <div className="lg:col-span-1">
                 <SimulationPanel onRunSimulation={handleRunSimulation} />
               </div>
               <div className="lg:col-span-2">
-                {/* Additional metrics or charts can go here */}
-                <Card className="p-6">
+                {/* System Health */}
+                <Card className="p-6 mb-6">
                   <h3 className="mb-4 text-lg font-semibold">System Health</h3>
                   <div className="grid gap-4 sm:grid-cols-3">
                     <div className="rounded-lg bg-green-50 p-4 dark:bg-green-950">
@@ -173,11 +179,14 @@ export default function AdminDashboard() {
                 </Card>
               </div>
             </div>
+
+            {/* Section 6: Recent Activity Timeline */}
+            <ActivityTimeline />
           </div>
         </main>
       </div>
 
-      {/* Section 5: Primary Action Button (Floating) */}
+      {/* Primary Action Button (Floating) */}
       <RunDispatchButton onRun={handleRunDispatch} />
     </div>
   );
