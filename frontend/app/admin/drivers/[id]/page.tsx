@@ -116,7 +116,7 @@ export default function DriverDetailPage({ params }: Props) {
                         {driver.fairness_status === 'balanced' ? '🟢 Available' : driver.fairness_status === 'heavy' ? '🟡 Busy' : '🟢 Available'}
                       </Badge>
                       {driver.assigned_route && (
-                        <Badge variant="outline" className="px-4 py-2 text-base">
+                        <Badge variant="info" className="px-4 py-2 text-base">
                           Route: {driver.assigned_route}
                         </Badge>
                       )}

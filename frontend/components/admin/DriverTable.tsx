@@ -180,7 +180,6 @@ export function DriverTable({ data, showTeamView = false }: DriverTableProps) {
                     </motion.tr>
                   ))
                 )}
-                ))}
               </tbody>
             </table>
           </div>
@@ -204,7 +203,6 @@ export function DriverTable({ data, showTeamView = false }: DriverTableProps) {
                 </span>
               </div>
             </div>
-          </div>
           </div>
         </CardContent>
       </Card>
