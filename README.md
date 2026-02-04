@@ -39,43 +39,55 @@ curl http://localhost:8000/health
 open http://localhost:8000/docs
 ```
 
-### Frontend Dashboard (Flutter)
+### Frontend Web Dashboard (Next.js)
 
 ```bash
 # Navigate to frontend
 cd frontend
 
 # Install dependencies
-flutter pub get
+npm install
 
-# Start development server (Web)
-flutter run -d chrome
-
-# Or run on mobile
-flutter run -d ios      # iOS Simulator
-flutter run -d android  # Android Emulator
+# Start development server
+npm run dev
 
 # Access web dashboard
-open http://localhost:*  # Port assigned by Flutter
+open http://localhost:3000
 ```
 
-The Flutter dashboard provides:
-- **Dashboard Overview** - Fairness score, KPI metrics, workload distribution
-- **Package Management** - Add, view, search, filter, and delete packages
-- **Real-time Metrics** - Live fairness calculations and driver workloads
-- **Responsive Design** - Works on web, iOS, Android, desktop
+The Next.js web dashboard provides:
+- **Admin Dashboard** - System overview, fairness metrics, driver management
+- **Team Dashboard** - Team-wide fairness metrics and workload distribution
+- **Driver Dashboard** - Individual driver views with transparency
+- **Assignment Calculator** - Interactive route assignment tool
+- **Analytics** - Performance trends and fairness tracking
+- **System Monitoring** - Service health and performance metrics
 
 ### Dashboard Features
-- **Fairness Score Ring** - Animated circular progress indicator with color-coded status
-- **KPI Cards** - Total packages, today's deliveries, heavy packages, apartments
-- **Package Table** - Searchable, filterable list with expandable details
-- **Add Package Form** - Comprehensive form with validation
-- **Workload Chart** - Visual distribution of driver workloads
-- **Pull-to-Refresh** - Instant data synchronization
-- **Error Handling** - Graceful degradation with retry mechanisms
-- **Cross-Platform** - Single codebase for all platforms
+- **Real-time Metrics** - Live fairness calculations with Gini coefficient
+- **Driver Transparency** - Natural language explanations for assignments
+- **Fairness Tracking** - Visual indicators and historical trends
+- **Workload Balance** - Charts showing distribution across team
+- **Algorithm Configuration** - Adjustable weights for assignment factors
+- **Responsive Design** - Mobile, tablet, and desktop optimized
+- **Dark Mode** - Built-in dark mode support
+- **Type Safety** - Full TypeScript implementation
 
-> **Note**: The original Next.js frontend is preserved in `frontend_nextjs_backup/` for reference. See `docs/FLUTTER_MIGRATION.md` for migration details.
+### Mobile App (Flutter)
+
+```bash
+# Navigate to Flutter app
+cd frontend_flutter
+
+# Install dependencies
+flutter pub get
+
+# Run on mobile
+flutter run -d ios      # iOS Simulator
+flutter run -d android  # Android Emulator
+```
+
+> **Note**: Alternative React admin interface available in `frontend2/` for reference. See `frontend/README.md` for detailed web dashboard documentation.
 
 ### Local Development
 
@@ -164,21 +176,30 @@ fair-dispatch/
 │   │   └── requirements.txt
 │   └── database/
 │       └── schema.sql
-├── frontend/                   # Flutter Dashboard (NEW)
+├── frontend/                   # Next.js Web Dashboard (Primary)
+│   ├── app/                   # Next.js App Router pages
+│   │   ├── admin/            # Admin dashboard
+│   │   ├── driver/           # Driver views
+│   │   ├── team/             # Team dashboard
+│   │   ├── assignments/      # Assignment calculator
+│   │   ├── analytics/        # Analytics dashboard
+│   │   └── monitoring/       # System monitoring
+│   ├── components/           # React components
+│   ├── services/             # API integration
+│   ├── types/                # TypeScript definitions
+│   └── package.json
+├── frontend_flutter/          # Flutter Mobile App
 │   ├── lib/                   # Dart source code
 │   │   ├── models/            # Data models
 │   │   ├── providers/         # State management
 │   │   ├── screens/           # App screens
 │   │   ├── services/          # API integration
-│   │   ├── widgets/           # UI components
-│   │   └── main.dart
-│   ├── web/                   # Web platform
+│   │   └── widgets/           # UI components
 │   ├── android/               # Android platform
 │   ├── ios/                   # iOS platform
-│   └── pubspec.yaml           # Flutter dependencies
-├── frontend_nextjs_backup/     # Original Next.js (Reference)
-│   └── ...                    # Preserved for rollback/reference
-├── frontend2/                  # Legacy React app
+│   └── pubspec.yaml
+├── frontend2/                  # Legacy React Admin (Reference)
+├── frontend_nextjs_backup/     # Next.js Backup (Reference)
 ├── docker-compose.yml
 ├── Dockerfile.algorithm
 └── docs/
