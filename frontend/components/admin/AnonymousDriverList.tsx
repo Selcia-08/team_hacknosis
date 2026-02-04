@@ -139,10 +139,6 @@ export function AnonymousDriverList({ data }: AnonymousDriverListProps) {
                 <span className="text-lg">🟡</span>
                 <span>On Route: {anonymizedDrivers.filter(d => d.status === 'busy').length}</span>
               </span>
-              <span className="flex items-center gap-2">
-                <span className="text-lg">⚫</span>
-                <span>Offline: {anonymizedDrivers.filter(d => d.status === 'offline').length}</span>
-              </span>
             </div>
           </div>
         </CardContent>

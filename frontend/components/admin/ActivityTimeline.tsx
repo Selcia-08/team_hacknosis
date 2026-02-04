@@ -1,6 +1,7 @@
 /**
  * Activity Timeline Component
- * Recent Activity with Timeline Visualization
+ * Team-focused Recent Activity - NO individual driver names
+ * Shows system-level events and team metrics only
  */
 "use client"
 
@@ -34,36 +35,36 @@ const defaultActivities: Activity[] = [
   {
     id: '1',
     type: 'assignment_completed',
-    title: 'Assignment completed: John Doe (R-2345)',
+    title: 'Route assignment completed (R-2345)',
     description: '18 packages delivered | Route difficulty: 0.65',
     timestamp: new Date(Date.now() - 2 * 60 * 1000).toISOString(),
   },
   {
     id: '2',
     type: 'fairness_updated',
-    title: 'Fairness score updated: 87 (+3 points)',
-    description: 'Gini coefficient improved to 0.24',
+    title: 'Team fairness score updated: 87 (+3 points)',
+    description: 'Gini coefficient improved to 0.24 - excellent balance',
     timestamp: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
   },
   {
     id: '3',
     type: 'new_assignment',
-    title: 'New assignment created: Sarah Smith (R-2344)',
-    description: 'Reason: Catch-up mode (below team average)',
+    title: 'New route assignment created (R-2344)',
+    description: 'Assigned for workload balancing - catch-up mode activated',
     timestamp: new Date(Date.now() - 32 * 60 * 1000).toISOString(),
   },
   {
     id: '4',
     type: 'alert_resolved',
-    title: 'Alert resolved: Emma Wilson burnout risk',
-    description: 'Assigned easier route for recovery',
+    title: 'Team workload alert resolved',
+    description: 'Workload rebalanced - recovery mode applied',
     timestamp: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
   },
   {
     id: '5',
     type: 'batch_dispatch',
     title: 'Batch dispatch completed: 15 jobs assigned',
-    description: 'Average assignment score: 0.84',
+    description: 'Average assignment score: 0.84 | Team balance maintained',
     timestamp: new Date(Date.now() - 120 * 60 * 1000).toISOString(),
   },
 ];

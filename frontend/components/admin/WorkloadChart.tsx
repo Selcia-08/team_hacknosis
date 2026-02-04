@@ -1,5 +1,6 @@
 /**
  * Workload Chart Component - Team Distribution View
+ * Privacy-first: NO individual driver names, only aggregated team data
  */
 "use client"
 
@@ -15,11 +16,10 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
   const getBarColor = (status: string) => {
     switch (status) {
       case 'light':
-        return '#3B82F6'; // Blue
+        return '#F59E0B'; // Yellow
       case 'normal':
-        return '#10B981'; // Green
+        return '#10B981'; // Green (Balanced)
       case 'heavy':
-        return '#F59E0B'; // Yellow/Orange
       case 'overload':
         return '#EF4444'; // Red
       default:
@@ -32,7 +32,7 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
     ? data.reduce((sum, d) => sum + d.workload_score, 0) / data.length 
     : 0;
 
-  // Calculate distribution data efficiently
+  // Calculate distribution data efficiently - NO NAMES
   const lightDrivers = data.filter(d => d.status === 'light');
   const normalDrivers = data.filter(d => d.status === 'normal');
   const heavyDrivers = data.filter(d => d.status === 'heavy' || d.status === 'overload');
@@ -44,7 +44,7 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
       name: 'Light Load',
       count: lightDrivers.length,
       percentage: Math.round((lightDrivers.length / totalDrivers) * 100),
-      color: '#3B82F6',
+      color: '#F59E0B',
     },
     {
       name: 'Balanced',
@@ -56,9 +56,14 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
       name: 'Heavy Load',
       count: heavyDrivers.length,
       percentage: Math.round((heavyDrivers.length / totalDrivers) * 100),
-      color: '#F59E0B',
+      color: '#EF4444',
     },
   ];
+
+  // Calculate standard deviation for better balance assessment
+  const stdDev = data.length > 0 
+    ? Math.sqrt(data.reduce((sum, d) => sum + Math.pow(d.workload_score - averageWorkload, 2), 0) / data.length)
+    : 0;
 
   return (
     <motion.div
@@ -68,10 +73,14 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
     >
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl">Team Workload Distribution</CardTitle>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
-            Overall team workload balance across all drivers
-          </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle className="text-xl">Team Workload Distribution</CardTitle>
+              <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                Overall team balance across all drivers - no individual names shown
+              </p>
+            </div>
+          </div>
         </CardHeader>
         <CardContent>
           {/* Distribution Bars */}
@@ -89,9 +98,11 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
                     initial={{ width: 0 }}
                     animate={{ width: `${item.percentage}%` }}
                     transition={{ delay: 0.5 + index * 0.1, duration: 0.8, ease: 'easeOut' }}
-                    className="h-full"
+                    className="h-full flex items-center justify-start px-3 text-white text-xs font-semibold"
                     style={{ backgroundColor: item.color }}
-                  />
+                  >
+                    {item.percentage > 10 && `${item.percentage}%`}
+                  </motion.div>
                 </div>
               </div>
             ))}
@@ -99,36 +110,42 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
 
           {/* Team Summary */}
           <div className="mt-6 rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-900">
-            <div className="flex items-center justify-between">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Team Average Workload</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">Team Average</p>
                 <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">
                   {averageWorkload.toFixed(1)}
                 </p>
+                <p className="text-xs text-gray-500">packages per driver</p>
               </div>
-              <div className="text-right">
-                <p className="text-sm text-gray-600 dark:text-gray-400">Distribution Status</p>
+              <div>
+                <p className="text-xs text-gray-600 dark:text-gray-400">Distribution Status</p>
                 <p className="mt-1 text-lg font-semibold text-green-600">
-                  {distributionData[1].percentage > 50 ? 'Well Balanced' : 'Needs Review'}
+                  {distributionData[1].percentage > 50 ? 'Well Balanced ✓' : 'Needs Review'}
+                </p>
+                <p className="text-xs text-gray-500">
+                  {distributionData[1].percentage > 50 ? 'Excellent distribution' : 'Rebalancing recommended'}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-gray-600 dark:text-gray-400">Standard Deviation</p>
+                <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">
+                  {stdDev.toFixed(1)}
+                </p>
+                <p className="text-xs text-gray-500">
+                  {stdDev < 3 ? 'Low variance' : stdDev < 5 ? 'Medium variance' : 'High variance'}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Legend */}
-          <div className="mt-6 flex flex-wrap gap-4 justify-center text-sm">
-            <div className="flex items-center gap-2">
-              <div className="h-3 w-3 rounded bg-blue-600" />
-              <span>Light (0-39)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="h-3 w-3 rounded bg-green-600" />
-              <span>Balanced (40-70)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="h-3 w-3 rounded bg-yellow-600" />
-              <span>Heavy (71-100)</span>
-            </div>
+          {/* Scale Reference */}
+          <div className="mt-6 flex items-center justify-between border-t border-gray-200 pt-4 text-xs text-gray-500 dark:border-gray-800">
+            <span>0%</span>
+            <span>25%</span>
+            <span>50%</span>
+            <span>75%</span>
+            <span>100%</span>
           </div>
         </CardContent>
       </Card>
