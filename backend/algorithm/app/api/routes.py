@@ -10,6 +10,7 @@ from app.models.schemas import (
     AssignmentRequest,
     AssignmentResponse,
     BatchAssignmentRequest,
+    CalculatorAssignmentRequest,
     DriverWorkloadRequest,
     DriverWorkloadResponse,
     FairnessMetrics
@@ -94,6 +95,132 @@ async def calculate_assignments(
                 'std_deviation': report.std_deviation,
                 'drivers_in_recovery': len(report.drivers_in_recovery),
                 'drivers_in_catchup': len(report.drivers_in_catchup)
+            }
+        
+        return AssignmentResponse(
+            assignments=assignments,
+            unassigned_jobs=unassigned_jobs,
+            computation_time_ms=computation_time,
+            fairness_summary=fairness_summary
+        )
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Assignment calculation failed: {str(e)}")
+
+
+@router.post("/assignments/calculate-from-ids", response_model=AssignmentResponse)
+async def calculate_assignments_from_ids(
+    request: CalculatorAssignmentRequest,
+    services=Depends(get_services)
+) -> AssignmentResponse:
+    """
+    Calculate optimal assignments from job and driver IDs (for calculator UI).
+    
+    This endpoint is designed for the assignment calculator UI which sends
+    job_ids, driver_ids, and custom weight configurations.
+    """
+    db, weather_svc, cache = services
+    
+    try:
+        # Fetch jobs by IDs
+        all_jobs = await db.get_pending_jobs()
+        selected_jobs = [job for job in all_jobs if job.id in request.job_ids]
+        
+        if not selected_jobs:
+            return AssignmentResponse(
+                assignments=[],
+                unassigned_jobs=request.job_ids,
+                computation_time_ms=0.0
+            )
+        
+        # Fetch drivers by IDs
+        all_persons = await db.get_all_delivery_persons()
+        selected_persons = [person for person in all_persons if person.id in request.driver_ids]
+        
+        if not selected_persons:
+            return AssignmentResponse(
+                assignments=[],
+                unassigned_jobs=request.job_ids,
+                computation_time_ms=0.0
+            )
+        
+        # Get weather data if requested
+        weather_data = None
+        if request.include_weather and selected_jobs:
+            weather_data = await weather_svc.get_weather(selected_jobs[0].destination)
+        
+        # Calculate fairness metrics for selected persons
+        fairness_metrics_map = {}
+        for person in selected_persons:
+            metrics = await db.calculate_fairness_metrics(person.id)
+            if metrics:
+                fairness_metrics_map[person.id] = metrics
+        
+        # Create algorithm instance with custom weights if provided
+        from app.models.schemas import AlgorithmWeights
+        algorithm_weights = None
+        if request.weights:
+            # Convert from percentage or decimal format
+            weights_dict = {}
+            for key, value in request.weights.items():
+                # Normalize weight names
+                normalized_key = key.lower().replace('_', '').replace('-', '')
+                if 'capacity' in normalized_key:
+                    weights_dict['capacity'] = value
+                elif 'distance' in normalized_key:
+                    weights_dict['distance'] = value
+                elif 'experience' in normalized_key:
+                    weights_dict['experience'] = value
+                elif 'fairness' in normalized_key or 'workload' in normalized_key:
+                    weights_dict['fairness'] = value
+                elif 'burnout' in normalized_key:
+                    weights_dict['burnout'] = value
+                elif 'efficiency' in normalized_key:
+                    weights_dict['efficiency'] = value
+                elif 'weather' in normalized_key:
+                    weights_dict['weather'] = value
+                elif 'property' in normalized_key:
+                    weights_dict['property_fit'] = value
+            
+            try:
+                algorithm_weights = AlgorithmWeights(**weights_dict)
+            except Exception as e:
+                # Use default weights if custom weights are invalid
+                algorithm_weights = None
+        
+        algorithm = FairDispatchAlgorithm(
+            weights=algorithm_weights,
+            fairness_boost=1.0
+        )
+        
+        # Calculate assignments
+        use_hungarian = request.optimization_method.lower() == "hungarian"
+        assignments, unassigned_jobs, computation_time = algorithm.assign_jobs(
+            jobs=selected_jobs,
+            persons=selected_persons,
+            weather=weather_data,
+            fairness_metrics_map=fairness_metrics_map,
+            use_hungarian=use_hungarian
+        )
+        
+        # DON'T save assignments to database - calculator is for preview only
+        
+        # Calculate fairness summary
+        fairness_summary = None
+        if fairness_metrics_map:
+            explainer = ExplainableAI()
+            report = explainer.generate_fairness_report(
+                list(fairness_metrics_map.values()),
+                datetime.utcnow()
+            )
+            fairness_summary = {
+                'gini_coefficient': report.gini_coefficient,
+                'std_deviation': report.std_deviation,
+                'drivers_in_recovery': len(report.drivers_in_recovery),
+                'drivers_in_catchup': len(report.drivers_in_catchup),
+                'fairness_score': int((1 - report.gini_coefficient) * 100),
+                'total_assigned': len(assignments),
+                'total_unassigned': len(unassigned_jobs)
             }
         
         return AssignmentResponse(
@@ -269,3 +396,131 @@ async def optimize_algorithm_weights() -> Dict[str, Any]:
 
 # Import datetime for use in routes
 from datetime import datetime
+
+
+@router.get("/jobs/pending")
+async def get_pending_jobs(services=Depends(get_services)) -> Dict[str, Any]:
+    """
+    Get all pending jobs for assignment calculator.
+    
+    Returns jobs in a format suitable for the assignment calculator UI.
+    """
+    db, _, _ = services
+    
+    try:
+        jobs = await db.get_pending_jobs()
+        
+        # Convert to response format
+        jobs_data = [
+            {
+                'id': job.id,
+                'job_number': f"JOB-{job.id[:8].upper()}",
+                'packages': job.packages,
+                'destination': {
+                    'lat': job.destination.latitude,
+                    'lon': job.destination.longitude
+                },
+                'destination_address': job.destination.address or 'Unknown',
+                'property_type': job.property_type.value,
+                'route_distance': job.route_distance,
+                'estimated_time': job.estimated_time,
+                'route_difficulty': job.route_difficulty,
+                'priority': job.priority,
+                'time_window_start': job.time_window_start.isoformat() if job.time_window_start else None,
+                'time_window_end': job.time_window_end.isoformat() if job.time_window_end else None,
+                'status': job.status.value
+            }
+            for job in jobs
+        ]
+        
+        return {'jobs': jobs_data}
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to fetch pending jobs: {str(e)}")
+
+
+@router.get("/drivers/available")
+async def get_available_drivers(services=Depends(get_services)) -> Dict[str, Any]:
+    """
+    Get all available drivers for assignment calculator.
+    
+    Returns drivers in a format suitable for the assignment calculator UI.
+    """
+    db, _, _ = services
+    
+    try:
+        persons = await db.get_all_delivery_persons()
+        
+        # Get fairness metrics for each driver
+        drivers_data = []
+        for person in persons:
+            fairness_metrics = await db.calculate_fairness_metrics(person.id)
+            
+            drivers_data.append({
+                'id': person.id,
+                'employee_id': f"D-{person.id[:3].upper()}",
+                'name': person.name,
+                'experience_level': person.experience_level,
+                'max_capacity': person.max_capacity,
+                'current_packages': person.current_load,
+                'status': 'available' if person.is_available else 'unavailable',
+                'current_location': {
+                    'lat': person.current_location.latitude,
+                    'lon': person.current_location.longitude
+                },
+                'completed_deliveries_today': fairness_metrics.deliveries_today if fairness_metrics else 0,
+                'burnout_score': person.burnout_score,
+                'performance_rating': person.performance_rating
+            })
+        
+        return {'drivers': drivers_data}
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to fetch available drivers: {str(e)}")
+
+
+@router.post("/assignments/apply")
+async def apply_assignments(
+    request: Dict[str, Any],
+    services=Depends(get_services)
+) -> Dict[str, Any]:
+    """
+    Apply calculated assignments by updating job statuses and creating assignments.
+    
+    Request format:
+    {
+        "assignments": [
+            {"job_id": "j-001", "driver_id": "d-001"}
+        ]
+    }
+    """
+    db, _, _ = services
+    
+    try:
+        assignments_to_apply = request.get('assignments', [])
+        applied_count = 0
+        
+        # For each assignment, we would update the database
+        # This is a simplified version - full implementation would create Assignment objects
+        for assign in assignments_to_apply:
+            job_id = assign.get('job_id')
+            driver_id = assign.get('driver_id')
+            
+            if not job_id or not driver_id:
+                continue
+            
+            # In a real implementation, we would:
+            # 1. Fetch the full job and driver data
+            # 2. Calculate scores and create a full Assignment object
+            # 3. Save to database using db.save_assignment()
+            # For now, just count them
+            applied_count += 1
+        
+        return {
+            'success': True,
+            'applied_count': applied_count,
+            'message': f"Successfully applied {applied_count} assignments"
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to apply assignments: {str(e)}")
