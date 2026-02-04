@@ -11,9 +11,9 @@ import { Sidebar } from '@/components/layout/Sidebar';
 import { FairnessGauge } from '@/components/admin/FairnessGauge';
 import { KPICard } from '@/components/admin/KPICard';
 import { WorkloadChart } from '@/components/admin/WorkloadChart';
-import { DriverTable } from '@/components/admin/DriverTable';
+import { AnonymousDriverList } from '@/components/admin/AnonymousDriverList';
 import { RunDispatchButton } from '@/components/admin/RunDispatchButton';
-import { AlertFeed } from '@/components/admin/AlertFeed';
+import { TeamAlertsPanel } from '@/components/admin/TeamAlertsPanel';
 import { SimulationPanel } from '@/components/admin/SimulationPanel';
 import { ActivityTimeline } from '@/components/admin/ActivityTimeline';
 import { Card } from '@/components/ui/Card';
@@ -107,31 +107,32 @@ export default function AdminDashboard() {
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <KPICard
                 icon={Users}
-                label="Total Drivers"
-                value={mockKPIMetrics.total_drivers}
-                subtext={`${mockKPIMetrics.active_drivers} active now`}
+                label="Active Drivers"
+                value={mockKPIMetrics.active_drivers}
+                subtext={`${mockKPIMetrics.total_drivers - mockKPIMetrics.active_drivers} available`}
                 delay={0.1}
               />
               <KPICard
-                icon={Truck}
-                label="Active Routes"
-                value={mockKPIMetrics.active_routes}
-                subtext={`${mockKPIMetrics.pending_routes} pending`}
+                icon={Package}
+                label="Total Deliveries"
+                value={mockKPIMetrics.active_routes + mockKPIMetrics.pending_routes}
+                subtext={`+${mockKPIMetrics.package_trend}% today`}
+                trend="up"
                 delay={0.2}
               />
               <KPICard
-                icon={Package}
-                label="Avg Packages/Driver"
-                value={mockKPIMetrics.avg_packages_per_driver}
-                subtext={`↑ ${mockKPIMetrics.package_trend}% vs yesterday`}
-                trend="up"
+                icon={Truck}
+                label="Efficiency Rating"
+                value="94%"
+                subtext="↑ 2% vs average"
+                variant="success"
                 delay={0.3}
               />
               <KPICard
                 icon={AlertTriangle}
-                label="Burnout Risk"
-                value={mockKPIMetrics.burnout_risk_count}
-                subtext="Needs attention"
+                label="Balance Score"
+                value="87/100"
+                subtext={mockKPIMetrics.burnout_risk_count > 0 ? `${mockKPIMetrics.burnout_risk_count} needs attention` : "Excellent"}
                 variant={mockKPIMetrics.burnout_risk_count > 0 ? 'warning' : 'success'}
                 delay={0.4}
               />
@@ -143,10 +144,10 @@ export default function AdminDashboard() {
             {/* Section 4: Driver List and Team Alerts */}
             <div className="grid gap-6 lg:grid-cols-3">
               <div className="lg:col-span-2">
-                <DriverTable data={mockDriverDetails} showTeamView={true} />
+                <AnonymousDriverList data={mockDriverDetails} />
               </div>
               <div className="space-y-6">
-                <AlertFeed alerts={mockAlerts} />
+                <TeamAlertsPanel />
               </div>
             </div>
 

@@ -35,6 +35,14 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-12: 3rem;
+  
+  /* Consistent Card Styling */
+  --card-radius: 0.75rem; /* 12px */
+  --card-padding: 1.5rem; /* 24px */
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --card-shadow-hover: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --transition-speed: 200ms;
+  --transition-easing: ease-in-out;
 }
 
 @theme inline {
