@@ -6,7 +6,7 @@
 
 import { Bell, Settings, User, Menu, Search, Moon, Sun, Truck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -16,9 +16,15 @@ export function Header({ onMenuClick }: HeaderProps) {
   const [darkMode, setDarkMode] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
 
+  // Sync dark mode state on mount
+  useEffect(() => {
+    const isDark = document.documentElement.classList.contains('dark');
+    setDarkMode(isDark);
+  }, []);
+
   const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    // Toggle dark mode class on document
+    const newDarkMode = !darkMode;
+    setDarkMode(newDarkMode);
     document.documentElement.classList.toggle('dark');
   };
 

@@ -139,7 +139,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                   <div className="flex flex-col flex-1 min-w-0">
                     <span className="truncate">{item.label}</span>
                     {!isActive && (
-                      <span className="text-xs text-gray-500 dark:text-gray-500 truncate opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-xs text-gray-500 dark:text-gray-400 truncate opacity-0 group-hover:opacity-100 transition-opacity">
                         {item.description}
                       </span>
                     )}

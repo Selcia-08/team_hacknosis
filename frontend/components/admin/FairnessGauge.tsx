@@ -156,7 +156,7 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
               <div className="mb-6 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur-sm">
                 <span className="text-white/70">Gini coefficient:</span>
                 <span className="font-mono font-bold">{giniCoefficient.toFixed(3)}</span>
-                <span className="text-white/70">(target: &lt;0.30)</span>
+                <span className="text-white/70">(target: {'<'}0.30)</span>
               </div>
 
               <Link href="/team">
