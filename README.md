@@ -56,11 +56,20 @@ open http://localhost:3000
 ```
 
 The dashboard provides:
-- **Driver Dashboard** (`/driver/:id`) - Personal assignments and fairness scores
+- **Admin Dashboard** (`/admin`) - Team performance metrics and driver list overview
 - **Team Dashboard** (`/team`) - Team-wide fairness metrics and distribution
 - **Assignment Calculator** (`/assignments/calculate`) - Interactive assignment tool
 - **Analytics** (`/analytics`) - Performance trends and insights
 - **System Monitoring** (`/monitoring`) - Service health and metrics
+
+### Admin Dashboard Features
+- **Team Performance Overview** - Real-time fairness score and Gini coefficient
+- **Driver List** - Comprehensive view of all drivers with workload distribution
+- **KPI Metrics** - Total drivers, active routes, package statistics, burnout alerts
+- **Workload Distribution** - Visual chart showing team balance
+- **What-If Simulator** - Test scenarios before implementation
+- **Alert Feed** - Real-time notifications and recommendations
+- **Responsive Design** - Works seamlessly on desktop, tablet, and mobile
 
 ### Local Development
 

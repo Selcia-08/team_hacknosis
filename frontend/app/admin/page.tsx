@@ -140,10 +140,10 @@ export default function AdminDashboard() {
             {/* Section 3: Workload Distribution Chart */}
             <WorkloadChart data={mockWorkloadDistribution} />
 
-            {/* Section 4: Driver Table and Alerts Side by Side */}
+            {/* Section 4: Driver List and Team Alerts */}
             <div className="grid gap-6 lg:grid-cols-3">
               <div className="lg:col-span-2">
-                <DriverTable data={mockDriverDetails} />
+                <DriverTable data={mockDriverDetails} showTeamView={true} />
               </div>
               <div className="space-y-6">
                 <AlertFeed alerts={mockAlerts} />
