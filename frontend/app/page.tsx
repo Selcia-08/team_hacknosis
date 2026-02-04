@@ -33,6 +33,22 @@ export default function Home() {
 
         <Card>
           <CardHeader>
+            <CardTitle>Admin Dashboard</CardTitle>
+            <CardDescription>
+              Interactive operations dashboard with real-time fairness metrics
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/admin">
+              <Button variant="primary" className="w-full">
+                Open Admin Dashboard
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
             <CardTitle>Team Dashboard</CardTitle>
             <CardDescription>
               Monitor team-wide fairness metrics and workload distribution
