@@ -1,5 +1,6 @@
 /**
- * KPI Card Component
+ * KPI Card Component - Consistent Design System
+ * Team-level metrics with standardized styling
  */
 "use client"
 
@@ -29,7 +30,7 @@ export function KPICard({
   const getVariantColors = () => {
     switch (variant) {
       case 'warning':
-        return 'text-orange-600 bg-orange-50 dark:bg-orange-950';
+        return 'text-yellow-600 bg-yellow-50 dark:bg-yellow-950';
       case 'success':
         return 'text-green-600 bg-green-50 dark:bg-green-950';
       case 'danger':
@@ -40,8 +41,8 @@ export function KPICard({
   };
 
   const getTrendIcon = () => {
-    if (trend === 'up') return '↑';
-    if (trend === 'down') return '↓';
+    if (trend === 'up') return '▲';
+    if (trend === 'down') return '▼';
     return null;
   };
 
@@ -52,7 +53,7 @@ export function KPICard({
       transition={{ delay, duration: 0.5 }}
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
     >
-      <Card className="overflow-hidden transition-shadow hover:shadow-lg">
+      <Card className="overflow-hidden transition-all duration-200 hover:shadow-md border border-gray-200 dark:border-gray-800">
         <CardContent className="p-6">
           <div className="flex items-start justify-between">
             <div className="flex-1">
@@ -71,11 +72,11 @@ export function KPICard({
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-xs text-gray-500 dark:text-gray-500">
+              <p className="mt-2 text-xs text-gray-500 dark:text-gray-500">
                 {subtext}
               </p>
             </div>
-            <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${getVariantColors()}`}>
+            <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg ${getVariantColors()}`}>
               <Icon className="h-6 w-6" />
             </div>
           </div>

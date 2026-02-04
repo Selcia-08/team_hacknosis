@@ -1,12 +1,13 @@
 /**
  * Anonymous Driver List Component
- * Shows anonymized driver cards with minimal information
+ * Privacy-first: Shows anonymized driver cards with NO personal information
+ * Only shows: Driver IDs, status indicators, load levels
  */
 "use client"
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Filter } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { AnonymousDriverCard } from './AnonymousDriverCard';
@@ -20,7 +21,7 @@ export function AnonymousDriverList({ data }: AnonymousDriverListProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState<string>('all');
 
-  // Map driver data to anonymized format with better status mapping
+  // Map driver data to anonymized format - NO NAMES, NO SPECIFIC COUNTS
   const anonymizedDrivers = data.map((driver, index) => {
     let status: 'available' | 'busy' | 'offline';
     
@@ -40,7 +41,7 @@ export function AnonymousDriverList({ data }: AnonymousDriverListProps) {
       driverId: driver.driver_id,
       anonymizedId: `Driver #${driver.driver_id}`,
       status,
-      statusText: driver.assigned_route ? 'On Route' : 'Available',
+      statusText: driver.assigned_route ? 'Delivering' : status === 'available' ? 'Ready for Assignment' : 'Available',
       loadLevel: driver.fairness_status as 'light' | 'balanced' | 'heavy',
     };
   });
@@ -66,9 +67,9 @@ export function AnonymousDriverList({ data }: AnonymousDriverListProps) {
         <CardHeader>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle className="text-xl">Active Drivers ({filteredDrivers.length})</CardTitle>
+              <CardTitle className="text-xl">Driver Fleet Status ({filteredDrivers.length} drivers)</CardTitle>
               <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                Team members currently available or on route
+                Anonymized driver overview - click "View Full Details" for individual information
               </p>
             </div>
           </div>
@@ -122,12 +123,12 @@ export function AnonymousDriverList({ data }: AnonymousDriverListProps) {
           {filteredDrivers.length > 10 && (
             <div className="mt-6 text-center">
               <Button variant="outline">
-                Load More ({filteredDrivers.length - 10} more drivers)
+                View All Drivers ({filteredDrivers.length}) →
               </Button>
             </div>
           )}
 
-          {/* Summary */}
+          {/* Summary - Team-level stats only */}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-gray-200 pt-4 text-sm text-gray-600 dark:border-gray-800 dark:text-gray-400">
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-2">
@@ -136,7 +137,7 @@ export function AnonymousDriverList({ data }: AnonymousDriverListProps) {
               </span>
               <span className="flex items-center gap-2">
                 <span className="text-lg">🟡</span>
-                <span>Busy: {anonymizedDrivers.filter(d => d.status === 'busy').length}</span>
+                <span>On Route: {anonymizedDrivers.filter(d => d.status === 'busy').length}</span>
               </span>
             </div>
           </div>
