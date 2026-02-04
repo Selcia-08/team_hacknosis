@@ -1,11 +1,10 @@
 /**
- * Workload Chart Component - Interactive Bar Chart
+ * Workload Chart Component - Team Distribution View
  */
 "use client"
 
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine, Cell } from 'recharts';
 import { WorkloadDistribution } from '@/types/admin';
 
 interface WorkloadChartProps {
@@ -28,28 +27,38 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
     }
   };
 
-  const averageWorkload = data.reduce((sum, d) => sum + d.workload_score, 0) / data.length;
+  // Handle empty data
+  const averageWorkload = data.length > 0 
+    ? data.reduce((sum, d) => sum + d.workload_score, 0) / data.length 
+    : 0;
 
-  const CustomTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
-      const data = payload[0].payload;
-      return (
-        <div className="rounded-lg border border-gray-200 bg-white p-3 shadow-lg dark:border-gray-800 dark:bg-gray-950">
-          <p className="font-semibold">{data.driver_name}</p>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
-            Workload: {data.workload_score}
-          </p>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
-            Packages: {data.package_count}
-          </p>
-          <p className="text-sm">
-            Status: <span className="font-medium capitalize">{data.status}</span>
-          </p>
-        </div>
-      );
-    }
-    return null;
-  };
+  // Calculate distribution data efficiently
+  const lightDrivers = data.filter(d => d.status === 'light');
+  const normalDrivers = data.filter(d => d.status === 'normal');
+  const heavyDrivers = data.filter(d => d.status === 'heavy' || d.status === 'overload');
+  
+  const totalDrivers = data.length || 1; // Avoid division by zero
+
+  const distributionData = [
+    {
+      name: 'Light Load',
+      count: lightDrivers.length,
+      percentage: Math.round((lightDrivers.length / totalDrivers) * 100),
+      color: '#3B82F6',
+    },
+    {
+      name: 'Balanced',
+      count: normalDrivers.length,
+      percentage: Math.round((normalDrivers.length / totalDrivers) * 100),
+      color: '#10B981',
+    },
+    {
+      name: 'Heavy Load',
+      count: heavyDrivers.length,
+      percentage: Math.round((heavyDrivers.length / totalDrivers) * 100),
+      color: '#F59E0B',
+    },
+  ];
 
   return (
     <motion.div
@@ -59,59 +68,66 @@ export function WorkloadChart({ data }: WorkloadChartProps) {
     >
       <Card>
         <CardHeader>
-          <CardTitle>Driver Workload Comparison</CardTitle>
+          <CardTitle className="text-xl">Team Workload Distribution</CardTitle>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            Real-time workload distribution across all drivers
+            Overall team workload balance across all drivers
           </p>
         </CardHeader>
         <CardContent>
-          <div className="h-[400px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 60 }}>
-                <CartesianGrid strokeDasharray="3 3" className="stroke-gray-200 dark:stroke-gray-800" />
-                <XAxis
-                  dataKey="driver_id"
-                  angle={-45}
-                  textAnchor="end"
-                  height={80}
-                  className="text-xs"
-                />
-                <YAxis
-                  label={{ value: 'Workload Score', angle: -90, position: 'insideLeft' }}
-                />
-                <Tooltip content={<CustomTooltip />} />
-                <ReferenceLine
-                  y={averageWorkload}
-                  stroke="#6B7280"
-                  strokeDasharray="5 5"
-                  label={{ value: `Avg: ${averageWorkload.toFixed(1)}`, position: 'right' }}
-                />
-                <Bar dataKey="workload_score" radius={[8, 8, 0, 0]}>
-                  {data.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={getBarColor(entry.status)} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+          {/* Distribution Bars */}
+          <div className="space-y-6">
+            {distributionData.map((item, index) => (
+              <div key={item.name} className="space-y-2">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-medium text-gray-700 dark:text-gray-300">{item.name}</span>
+                  <span className="text-gray-600 dark:text-gray-400">
+                    {item.count} drivers ({item.percentage}%)
+                  </span>
+                </div>
+                <div className="h-8 w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${item.percentage}%` }}
+                    transition={{ delay: 0.5 + index * 0.1, duration: 0.8, ease: 'easeOut' }}
+                    className="h-full"
+                    style={{ backgroundColor: item.color }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Team Summary */}
+          <div className="mt-6 rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-900">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Team Average Workload</p>
+                <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">
+                  {averageWorkload.toFixed(1)}
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-sm text-gray-600 dark:text-gray-400">Distribution Status</p>
+                <p className="mt-1 text-lg font-semibold text-green-600">
+                  {distributionData[1].percentage > 50 ? 'Well Balanced' : 'Needs Review'}
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Legend */}
-          <div className="mt-4 flex flex-wrap gap-4 justify-center text-sm">
+          <div className="mt-6 flex flex-wrap gap-4 justify-center text-sm">
             <div className="flex items-center gap-2">
               <div className="h-3 w-3 rounded bg-blue-600" />
               <span>Light (0-39)</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="h-3 w-3 rounded bg-green-600" />
-              <span>Normal (40-70)</span>
+              <span>Balanced (40-70)</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="h-3 w-3 rounded bg-yellow-600" />
-              <span>Heavy (71-85)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="h-3 w-3 rounded bg-red-600" />
-              <span>Overload (86-100)</span>
+              <span>Heavy (71-100)</span>
             </div>
           </div>
         </CardContent>

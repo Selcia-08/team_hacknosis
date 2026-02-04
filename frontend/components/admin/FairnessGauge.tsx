@@ -35,11 +35,11 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
     if (score >= 85) {
       return { 
         emoji: '✓', 
-        label: 'EXCELLENT', 
+        label: 'EXCELLENT TEAM BALANCE', 
         color: 'text-green-600',
         bgColor: 'bg-green-100',
         Icon: CheckCircle,
-        message: "Your team's workload distribution is highly balanced."
+        message: "Your team is operating at peak fairness and efficiency"
       };
     }
     if (score >= 70) {
@@ -49,16 +49,16 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
         color: 'text-yellow-600',
         bgColor: 'bg-yellow-100',
         Icon: AlertTriangle,
-        message: "Some drivers may have heavier loads than others."
+        message: "Some workload imbalances detected in team distribution"
       };
     }
     return { 
       emoji: '✗', 
-      label: 'UNFAIR', 
+      label: 'ACTION REQUIRED', 
       color: 'text-red-600',
       bgColor: 'bg-red-100',
       Icon: XCircle,
-      message: "Significant workload imbalance detected. Action required."
+      message: "Significant workload imbalance detected. Team rebalancing required."
     };
   };
 
@@ -79,7 +79,7 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
       {/* Content */}
       <div className="relative">
         <div className="mb-6 text-center">
-          <h2 className="text-2xl font-bold tracking-wide">OVERALL FAIRNESS STATUS</h2>
+          <h2 className="text-2xl font-bold tracking-wide">TEAM PERFORMANCE OVERVIEW</h2>
         </div>
 
         <div className="flex flex-col items-center justify-center gap-8 md:flex-row md:gap-12">
@@ -137,7 +137,7 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
               transition={{ delay: 0.6, duration: 0.5 }}
             >
               <div className="mb-2 text-sm font-medium uppercase tracking-wider text-white/70">
-                Fairness Score
+                Team Fairness Score
               </div>
               <div className="mb-4 flex items-center justify-center gap-3 md:justify-start">
                 <div 
@@ -165,7 +165,7 @@ export function FairnessGauge({ score, giniCoefficient, status, description }: F
                   className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:border-white/50 backdrop-blur-sm"
                 >
                   <TrendingUp className="mr-2 h-4 w-4" />
-                  View Detailed Report
+                  View Team Analytics
                 </Button>
               </Link>
             </motion.div>
