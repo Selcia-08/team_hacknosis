@@ -1,0 +1,287 @@
+[
+  {
+    "job_id": "job_001",
+    "person_id": "driver_003",
+    "score": 0.87,
+    "score_breakdown": {
+      "capacity_score": 0.92,
+      "distance_score": 0.85,
+      "experience_score": 0.95,
+      "fairness_score": 0.88,
+      "burnout_score": 0.95,
+      "efficiency_score": 0.90,
+      "weather_score": 0.85,
+      "property_fit_score": 0.90,
+      "total_score": 0.87,
+      "weights": {
+        "capacity": 0.15,
+        "distance": 0.15,
+        "experience": 0.10,
+        "fairness": 0.20,
+        "burnout": 0.15,
+        "efficiency": 0.10,
+        "weather": 0.08,
+        "property_fit": 0.07
+      }
+    },
+    "explanation": {
+      "primary_reason": "Carol Davis is the best match due to high experience (9/10) and excellent availability with low burnout (0.1)",
+      "contributing_factors": [
+        "Has sufficient capacity (220 packages, needs 50)",
+        "Close proximity (0.8 km away)",
+        "Expert experience level ideal for difficult apartment delivery (0.7 difficulty)",
+        "Low burnout score (0.1) ensures quality service",
+        "Fairness score balanced - not overworked this week"
+      ],
+      "fairness_context": "Carol has completed 8 deliveries this week vs team average of 10. This assignment helps maintain fairness balance.",
+      "alternatives_considered": [
+        {
+          "person_id": "driver_001",
+          "person_name": "Alice Johnson",
+          "score": 0.82,
+          "reason_not_chosen": "Slightly lower experience for apartment deliveries"
+        },
+        {
+          "person_id": "driver_008",
+          "person_name": "Henry Brown",
+          "score": 0.79,
+          "reason_not_chosen": "Further from delivery location"
+        }
+      ],
+      "driver_benefit": "Manageable workload that utilizes expertise without adding stress",
+      "team_impact": "Balances workload distribution and maintains Gini coefficient below 0.3"
+    },
+    "status": "assigned",
+    "assigned_at": "2026-02-05T08:15:00",
+    "contested": false,
+    "contest_reason": null
+  },
+  {
+    "job_id": "job_002",
+    "person_id": "driver_006",
+    "score": 0.84,
+    "score_breakdown": {
+      "capacity_score": 0.88,
+      "distance_score": 0.92,
+      "experience_score": 0.80,
+      "fairness_score": 0.85,
+      "burnout_score": 0.82,
+      "efficiency_score": 0.85,
+      "weather_score": 0.90,
+      "property_fit_score": 0.95,
+      "total_score": 0.84,
+      "weights": {
+        "capacity": 0.15,
+        "distance": 0.15,
+        "experience": 0.10,
+        "fairness": 0.20,
+        "burnout": 0.15,
+        "efficiency": 0.10,
+        "weather": 0.08,
+        "property_fit": 0.07
+      }
+    },
+    "explanation": {
+      "primary_reason": "Frank Thompson has optimal proximity and capacity for this straightforward house delivery",
+      "contributing_factors": [
+        "Very close to delivery location (0.3 km)",
+        "Adequate capacity (175 packages, needs 30)",
+        "Good experience level (6/10) sufficient for easy route (0.3 difficulty)",
+        "Moderate burnout (0.4) - can handle standard delivery",
+        "Fair workload distribution maintained"
+      ],
+      "fairness_context": "Frank has 9 deliveries this week, slightly below team average. This assignment helps balance the workload.",
+      "alternatives_considered": [
+        {
+          "person_id": "driver_002",
+          "person_name": "Bob Smith",
+          "score": 0.78,
+          "reason_not_chosen": "Higher burnout score and further distance"
+        },
+        {
+          "person_id": "driver_010",
+          "person_name": "Jack Anderson",
+          "score": 0.76,
+          "reason_not_chosen": "Further from location despite good stats"
+        }
+      ],
+      "driver_benefit": "Easy, nearby delivery that won't add significant stress",
+      "team_impact": "Helps Frank catch up slightly to team average deliveries"
+    },
+    "status": "assigned",
+    "assigned_at": "2026-02-05T08:16:00",
+    "contested": false,
+    "contest_reason": null
+  },
+  {
+    "job_id": "job_003",
+    "person_id": "driver_008",
+    "score": 0.92,
+    "score_breakdown": {
+      "capacity_score": 0.98,
+      "distance_score": 0.88,
+      "experience_score": 1.0,
+      "fairness_score": 0.92,
+      "burnout_score": 0.98,
+      "efficiency_score": 0.95,
+      "weather_score": 0.88,
+      "property_fit_score": 0.92,
+      "total_score": 0.92,
+      "weights": {
+        "capacity": 0.15,
+        "distance": 0.15,
+        "experience": 0.10,
+        "fairness": 0.20,
+        "burnout": 0.15,
+        "efficiency": 0.10,
+        "weather": 0.08,
+        "property_fit": 0.07
+      }
+    },
+    "explanation": {
+      "primary_reason": "Henry Brown is the perfect choice with maximum experience (10/10) and largest capacity for this challenging high-priority business delivery",
+      "contributing_factors": [
+        "Maximum capacity (250 packages) easily handles 80 packages",
+        "Expert level experience (10/10) ideal for difficult route (0.8 difficulty)",
+        "Extremely low burnout (0.15) - fresh and capable",
+        "Highest performance rating (0.98) ensures quality",
+        "Has required security clearance experience"
+      ],
+      "fairness_context": "Henry has 7 deliveries this week, below team average of 10. His expertise is needed for this priority 5 delivery.",
+      "alternatives_considered": [
+        {
+          "person_id": "driver_003",
+          "person_name": "Carol Davis",
+          "score": 0.85,
+          "reason_not_chosen": "Lower capacity and already assigned to job_001"
+        },
+        {
+          "person_id": "driver_001",
+          "person_name": "Alice Johnson",
+          "score": 0.81,
+          "reason_not_chosen": "Less capacity and experience for this difficult delivery"
+        }
+      ],
+      "driver_benefit": "Matches Henry's expertise with appropriately challenging work",
+      "team_impact": "Utilizes top talent for high-priority delivery while maintaining fairness"
+    },
+    "status": "assigned",
+    "assigned_at": "2026-02-05T08:17:00",
+    "contested": false,
+    "contest_reason": null
+  },
+  {
+    "job_id": "job_004",
+    "person_id": "driver_010",
+    "score": 0.89,
+    "score_breakdown": {
+      "capacity_score": 0.95,
+      "distance_score": 0.90,
+      "experience_score": 0.85,
+      "fairness_score": 0.90,
+      "burnout_score": 0.88,
+      "efficiency_score": 0.92,
+      "weather_score": 0.92,
+      "property_fit_score": 0.98,
+      "total_score": 0.89,
+      "weights": {
+        "capacity": 0.15,
+        "distance": 0.15,
+        "experience": 0.10,
+        "fairness": 0.20,
+        "burnout": 0.15,
+        "efficiency": 0.10,
+        "weather": 0.08,
+        "property_fit": 0.07
+      }
+    },
+    "explanation": {
+      "primary_reason": "Jack Anderson has excellent proximity and this easy delivery matches his current capacity well",
+      "contributing_factors": [
+        "Very close to delivery (0.5 km)",
+        "More than adequate capacity (185 packages, needs 25)",
+        "Good experience (6/10) for easy route (0.2 difficulty)",
+        "Low burnout (0.35) - can handle easily",
+        "Perfect for house delivery type"
+      ],
+      "fairness_context": "Jack has 9 deliveries this week. This low-priority assignment helps maintain balance without overwhelming.",
+      "alternatives_considered": [
+        {
+          "person_id": "driver_004",
+          "person_name": "David Wilson",
+          "score": 0.72,
+          "reason_not_chosen": "High burnout (0.7) and near capacity limit"
+        },
+        {
+          "person_id": "driver_005",
+          "person_name": "Emma Martinez",
+          "score": 0.75,
+          "reason_not_chosen": "Further away despite good stats"
+        }
+      ],
+      "driver_benefit": "Simple, nearby delivery that's easy to complete",
+      "team_impact": "Efficient use of Jack's availability and location"
+    },
+    "status": "assigned",
+    "assigned_at": "2026-02-05T08:18:00",
+    "contested": false,
+    "contest_reason": null
+  },
+  {
+    "job_id": "job_005",
+    "person_id": "driver_001",
+    "score": 0.86,
+    "score_breakdown": {
+      "capacity_score": 0.90,
+      "distance_score": 0.87,
+      "experience_score": 0.88,
+      "fairness_score": 0.85,
+      "burnout_score": 0.92,
+      "efficiency_score": 0.88,
+      "weather_score": 0.85,
+      "property_fit_score": 0.88,
+      "total_score": 0.86,
+      "weights": {
+        "capacity": 0.15,
+        "distance": 0.15,
+        "experience": 0.10,
+        "fairness": 0.20,
+        "burnout": 0.15,
+        "efficiency": 0.10,
+        "weather": 0.08,
+        "property_fit": 0.07
+      }
+    },
+    "explanation": {
+      "primary_reason": "Alice Johnson has strong experience and performance for this multi-floor business delivery",
+      "contributing_factors": [
+        "Good capacity (200 packages, needs 45)",
+        "Near location (1.2 km)",
+        "High experience (8/10) good for moderate difficulty (0.65)",
+        "Low burnout (0.2) - fresh and capable",
+        "Excellent performance rating (0.9)"
+      ],
+      "fairness_context": "Alice has 11 deliveries this week, slightly above average. However, her capabilities match this priority 4 delivery well.",
+      "alternatives_considered": [
+        {
+          "person_id": "driver_005",
+          "person_name": "Emma Martinez",
+          "score": 0.82,
+          "reason_not_chosen": "Slightly lower experience for business delivery"
+        },
+        {
+          "person_id": "driver_006",
+          "person_name": "Frank Thompson",
+          "score": 0.79,
+          "reason_not_chosen": "Already assigned and further away"
+        }
+      ],
+      "driver_benefit": "Challenging enough to utilize skills without causing stress",
+      "team_impact": "Best utilization of experienced driver for priority delivery"
+    },
+    "status": "assigned",
+    "assigned_at": "2026-02-05T08:19:00",
+    "contested": false,
+    "contest_reason": null
+  }
+]
