@@ -372,14 +372,8 @@ docker --version
 docker-compose --version
 ```
 
-### Step 1: Clone Repository
 
-```bash
-git clone https://github.com/hariharan1610T/fair-dispatch.git
-cd fair-dispatch
-```
-
-### Step 2: Backend Setup
+### Step 1: Backend Setup
 
 ```bash
 cd backend/algorithm
@@ -414,7 +408,7 @@ python -m app.main
 - Should see Swagger UI with API endpoints
 - Check health: http://localhost:8000/health
 
-### Step 3: Frontend (Next.js) Setup
+### Step 2: Frontend (Next.js) Setup
 
 ```bash
 cd frontend
@@ -434,7 +428,7 @@ npm run dev
 - Should see dashboard home page
 - Check network tab - should connect to backend API
 
-### Step 4: Mobile App (Flutter) Setup
+### Step 3: Mobile App (Flutter) Setup
 
 ```bash
 cd frontend_flutter
@@ -455,7 +449,7 @@ flutter run -d android  # Android emulator
 - Delivery Partners tab should show drivers
 - Dashboard should display fairness metrics
 
-### Step 5: Docker Setup (Optional)
+### Step 6: Docker Setup (Optional)
 
 ```bash
 # From project root
