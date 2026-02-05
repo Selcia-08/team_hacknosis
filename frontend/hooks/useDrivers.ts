@@ -4,6 +4,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import apiClient from '@/services/api';
+import { OFFLINE_DRIVERS } from '@/data/offlineData';
 
 export interface Driver {
   id: string;
@@ -30,15 +31,27 @@ export function useDrivers(options: UseDriversOptions = {}) {
   return useQuery<Driver[]>({
     queryKey: ['drivers', options.status || 'available'],
     queryFn: async () => {
-      const response = await apiClient.get('/api/v1/drivers/available');
-      const drivers = response.data.drivers || [];
-      
-      // Filter by status if specified
-      if (options.status === 'available') {
-        return drivers.filter((d: Driver) => d.status === 'available');
+      try {
+        const response = await apiClient.get('/api/v1/drivers/available');
+        const drivers = response.data.drivers || [];
+        
+        // Filter by status if specified
+        if (options.status === 'available') {
+          return drivers.filter((d: Driver) => d.status === 'available');
+        }
+        
+        return drivers;
+      } catch (error) {
+        console.warn('Failed to fetch drivers from API, using offline data', error);
+        const drivers = OFFLINE_DRIVERS;
+        
+        // Filter by status if specified
+        if (options.status === 'available') {
+          return drivers.filter((d: Driver) => d.status === 'available');
+        }
+        
+        return drivers;
       }
-      
-      return drivers;
     },
     staleTime: 30000, // 30 seconds
     refetchOnWindowFocus: false,

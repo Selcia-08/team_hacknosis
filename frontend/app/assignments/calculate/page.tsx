@@ -1,12 +1,9 @@
-/**
- * Assignment Calculator Page
- */
-
 'use client';
 
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { OfflineBanner } from '@/components/ui/OfflineBanner';
 import { JobSelector } from '@/components/calculator/JobSelector';
 import { DriverSelector } from '@/components/calculator/DriverSelector';
 import { WeightSliders, DEFAULT_WEIGHTS } from '@/components/calculator/WeightSliders';
@@ -102,21 +99,24 @@ export default function AssignmentCalculator() {
   };
 
   return (
-    <div className="p-8 space-y-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold dark:text-white">Assignment Calculator</h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Configure and calculate optimal job assignments
-          </p>
+    <div className="space-y-6">
+      <OfflineBanner />
+      
+      <div className="p-8 space-y-8">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold dark:text-white">Assignment Calculator</h1>
+            <p className="text-gray-600 dark:text-gray-400 mt-1">
+              Configure and calculate optimal job assignments
+            </p>
+          </div>
+          
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={handleReset}>
+              Reset All
+            </Button>
+          </div>
         </div>
-        
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={handleReset}>
-            Reset All
-          </Button>
-        </div>
-      </div>
 
       {/* Step 1: Select Jobs */}
       <section className="space-y-4">
@@ -195,6 +195,7 @@ export default function AssignmentCalculator() {
           />
         </section>
       )}
+    </div>
     </div>
   );
 }

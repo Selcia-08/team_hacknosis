@@ -4,6 +4,7 @@
 
 import { useMutation } from '@tanstack/react-query';
 import apiClient from '@/services/api';
+import { OFFLINE_CALCULATION_RESULT } from '@/data/offlineData';
 
 export interface CalculateAssignmentsRequest {
   job_ids: string[];
@@ -68,8 +69,14 @@ export interface CalculateAssignmentsResponse {
 export function useCalculateAssignments() {
   return useMutation<CalculateAssignmentsResponse, Error, CalculateAssignmentsRequest>({
     mutationFn: async (data) => {
-      const response = await apiClient.post('/api/v1/assignments/calculate-from-ids', data);
-      return response.data;
+      try {
+        const response = await apiClient.post('/api/v1/assignments/calculate-from-ids', data);
+        return response.data;
+      } catch (error) {
+        console.warn('Failed to calculate assignments from API, using offline data', error);
+        // Return offline data as fallback
+        return OFFLINE_CALCULATION_RESULT;
+      }
     },
   });
 }
