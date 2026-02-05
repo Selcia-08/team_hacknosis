@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
-import { OfflineBanner } from '@/components/ui/OfflineBanner';
 import { JobSelector } from '@/components/calculator/JobSelector';
 import { DriverSelector } from '@/components/calculator/DriverSelector';
 import { WeightSliders, DEFAULT_WEIGHTS } from '@/components/calculator/WeightSliders';
@@ -100,8 +99,6 @@ export default function AssignmentCalculator() {
 
   return (
     <div className="space-y-6">
-      <OfflineBanner />
-      
       <div className="p-8 space-y-8">
         <div className="flex items-center justify-between">
           <div>

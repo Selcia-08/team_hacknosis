@@ -35,7 +35,9 @@ export function useJobs(options: UseJobsOptions = {}) {
     queryFn: async () => {
       try {
         const response = await apiClient.get('/api/v1/jobs/pending');
-        return response.data.jobs || [];
+        // Backend returns data in response.data.data or response.data.jobs
+        const jobs = response.data.data || response.data.jobs || response.data || [];
+        return jobs;
       } catch (error) {
         console.warn('Failed to fetch jobs from API, using offline data', error);
         return OFFLINE_JOBS;

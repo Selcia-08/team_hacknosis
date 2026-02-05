@@ -12,12 +12,14 @@ from app.api import routes, transparency_routes
 from app.services.database_service import DatabaseService
 from app.services.weather_service import WeatherService
 from app.services.cache_service import CacheService
+from app.services.offline_data_service import OfflineDataService
 
 
 # Initialize services
 db_service = DatabaseService()
 weather_service = WeatherService()
 cache_service = CacheService()
+offline_service = OfflineDataService()
 
 
 @asynccontextmanager
@@ -29,12 +31,18 @@ async def lifespan(app: FastAPI):
     # Startup
     print("🚀 Starting Fair Dispatch Algorithm Service...")
     
+    # Database connection
+    db_connected = False
     try:
-        # Connect to database
         await db_service.connect()
+        db_connected = True
+        print("✅ Database connected")
     except Exception as e:
         print(f"⚠️  Database connection failed: {e}")
-        print("   Service will run with limited functionality")
+        if offline_service.is_available:
+            print("✅ Offline mode enabled - using JSON data")
+        else:
+            print("❌ No offline data available - service will have limited functionality")
     
     try:
         # Connect to Redis
@@ -53,9 +61,11 @@ async def lifespan(app: FastAPI):
     routes.db_service = db_service
     routes.weather_service = weather_service
     routes.cache_service = cache_service
+    routes.offline_service = offline_service
     
     transparency_routes.db_service = db_service
     transparency_routes.cache_service = cache_service
+    transparency_routes.offline_service = offline_service
     
     print("✅ Fair Dispatch Algorithm Service ready")
     print("📊 Algorithm Features:")

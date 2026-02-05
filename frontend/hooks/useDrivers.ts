@@ -33,7 +33,8 @@ export function useDrivers(options: UseDriversOptions = {}) {
     queryFn: async () => {
       try {
         const response = await apiClient.get('/api/v1/drivers/available');
-        const drivers = response.data.drivers || [];
+        // Backend returns data in response.data.data or response.data.drivers
+        const drivers = response.data.data || response.data.drivers || response.data || [];
         
         // Filter by status if specified
         if (options.status === 'available') {

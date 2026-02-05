@@ -20,6 +20,7 @@ from app.core.explainable_algorithm import ExplainableAI
 from app.services.database_service import DatabaseService
 from app.services.weather_service import WeatherService
 from app.services.cache_service import CacheService
+from app.services.offline_data_service import OfflineDataService
 
 
 router = APIRouter(prefix="/api/v1", tags=["assignments"])
@@ -28,11 +29,12 @@ router = APIRouter(prefix="/api/v1", tags=["assignments"])
 db_service: DatabaseService = None
 weather_service: WeatherService = None
 cache_service: CacheService = None
+offline_service: OfflineDataService = None
 
 
 def get_services():
     """Dependency to get services"""
-    return db_service, weather_service, cache_service
+    return db_service, weather_service, cache_service, offline_service
 
 
 @router.post("/assignments/calculate", response_model=AssignmentResponse)
@@ -388,33 +390,56 @@ async def get_fairness_metrics(services=Depends(get_services)) -> Dict[str, Any]
     Get current fairness metrics for all drivers.
     
     Returns team-wide fairness statistics and individual driver metrics.
+    Uses offline data if database is unavailable.
     """
-    db, _, _ = services
+    db, _, _, offline = services
     
     try:
-        # Get all active persons
-        persons = await db.get_all_delivery_persons()
+        # Try to get from database first
+        if db and db.pool:
+            try:
+                # Get all active persons
+                persons = await db.get_all_delivery_persons()
+                
+                # Calculate metrics for each
+                all_metrics = []
+                for person in persons:
+                    metrics = await db.calculate_fairness_metrics(person.id)
+                    if metrics:
+                        all_metrics.append(metrics)
+                
+                # Generate fairness report
+                explainer = ExplainableAI()
+                report = explainer.generate_fairness_report(
+                    all_metrics,
+                    datetime.utcnow()
+                )
+                
+                return {
+                    'report': report.dict(),
+                    'alerts': explainer.generate_dashboard_alerts(report),
+                    'recommendations': explainer.generate_recommendations(report),
+                    'source': 'database'
+                }
+            except Exception as e:
+                print(f"Database query failed: {e}, falling back to offline data")
         
-        # Calculate metrics for each
-        all_metrics = []
-        for person in persons:
-            metrics = await db.calculate_fairness_metrics(person.id)
-            if metrics:
-                all_metrics.append(metrics)
+        # Fallback to offline data
+        if offline and offline.is_available:
+            metrics = offline.get_fairness_metrics()
+            return {
+                'report': metrics,
+                'alerts': [],
+                'recommendations': [],
+                'source': 'offline',
+                'message': 'Database offline - using cached data'
+            }
         
-        # Generate fairness report
-        explainer = ExplainableAI()
-        report = explainer.generate_fairness_report(
-            all_metrics,
-            datetime.utcnow()
-        )
+        # If no data available
+        raise HTTPException(status_code=503, detail="Service unavailable - no data source available")
         
-        return {
-            'report': report.dict(),
-            'alerts': explainer.generate_dashboard_alerts(report),
-            'recommendations': explainer.generate_recommendations(report)
-        }
-        
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to get fairness metrics: {str(e)}")
 
@@ -493,22 +518,59 @@ async def get_pending_jobs(services=Depends(get_services)) -> Dict[str, Any]:
     Get all pending jobs for assignment calculator.
     
     Returns jobs in a format suitable for the assignment calculator UI.
+    Uses offline data if database is unavailable.
     """
-    db, _, _ = services
+    db, _, _, offline = services
     
     try:
-        # Try to get jobs from database
+        # Try to get jobs from database first
         if db and db.pool:
-            jobs = await db.get_pending_jobs()
-        else:
-            # Return mock data for testing
-            from app.models.schemas import DeliveryJob, Location, PropertyType, AssignmentStatus
-            from datetime import datetime, timedelta
-            
-            jobs = [
-                DeliveryJob(
-                    id="job-001",
-                    packages=15,
+            try:
+                jobs = await db.get_pending_jobs()
+                
+                jobs_data = [{
+                    'id': job.id,
+                    'job_number': f"J-{job.id[:3].upper()}",
+                    'packages': job.packages,
+                    'destination': {
+                        'lat': job.destination.latitude,
+                        'lon': job.destination.longitude,
+                        'address': job.destination.address
+                    },
+                    'property_type': job.property_type.value,
+                    'route_distance': job.route_distance,
+                    'estimated_time': job.estimated_time,
+                    'route_difficulty': job.route_difficulty,
+                    'priority': job.priority,
+                    'status': job.status.value
+                } for job in jobs]
+                
+                return {
+                    'success': True,
+                    'data': jobs_data,
+                    'source': 'database'
+                }
+            except Exception as e:
+                print(f"Database query failed: {e}, falling back to offline data")
+        
+        # Fallback to offline data
+        if offline and offline.is_available:
+            jobs_data = offline.get_jobs(status='pending')
+            return {
+                'success': True,
+                'data': jobs_data,
+                'source': 'offline',
+                'message': 'Database offline - using cached data'
+            }
+        
+        # Last resort: return mock data for testing
+        from app.models.schemas import DeliveryJob, Location, PropertyType, AssignmentStatus
+        from datetime import datetime, timedelta
+        
+        jobs = [
+            DeliveryJob(
+                id="job-001",
+                packages=15,
                     destination=Location(latitude=40.7589, longitude=-73.9851, address="123 Main St, New York, NY"),
                     property_type=PropertyType.HOUSE,
                     route_distance=5.2,
@@ -582,83 +644,103 @@ async def get_available_drivers(services=Depends(get_services)) -> Dict[str, Any
     Get all available drivers for assignment calculator.
     
     Returns drivers in a format suitable for the assignment calculator UI.
+    Uses offline data if database is unavailable.
     """
-    db, _, _ = services
+    db, _, _, offline = services
     
     try:
-        # Try to get drivers from database
+        # Try to get drivers from database first
         if db and db.pool:
-            persons = await db.get_all_delivery_persons()
-            
-            # Get fairness metrics for each driver
-            drivers_data = []
-            for person in persons:
-                fairness_metrics = await db.calculate_fairness_metrics(person.id)
+            try:
+                persons = await db.get_all_delivery_persons()
                 
-                drivers_data.append({
-                    'id': person.id,
-                    'employee_id': f"D-{person.id[:3].upper()}",
-                    'name': person.name,
-                    'experience_level': person.experience_level,
-                    'max_capacity': person.max_capacity,
-                    'current_packages': person.current_load,
-                    'status': 'available' if person.is_available else 'unavailable',
-                    'current_location': {
-                        'lat': person.current_location.latitude,
-                        'lon': person.current_location.longitude
-                    },
-                    'completed_deliveries_today': fairness_metrics.deliveries_today if fairness_metrics else 0,
-                    'burnout_score': person.burnout_score,
-                    'performance_rating': person.performance_rating
-                })
-        else:
-            # Return mock data for testing
-            from app.models.schemas import DeliveryPerson, Location
-            from datetime import time
-            
-            mock_persons = [
-                DeliveryPerson(
-                    id="driver-001",
-                    name="Alice Johnson",
-                    experience_level=8,
-                    max_capacity=30,
-                    current_location=Location(latitude=40.7128, longitude=-74.0060),
-                    shift_start=time(8, 0),
-                    shift_end=time(17, 0),
-                    burnout_score=0.45,
-                    performance_rating=0.85,
-                    current_load=0,
-                    is_available=True
-                ),
-                DeliveryPerson(
-                    id="driver-002",
-                    name="Bob Smith",
-                    experience_level=6,
-                    max_capacity=30,
-                    current_location=Location(latitude=40.7580, longitude=-73.9855),
-                    shift_start=time(8, 0),
-                    shift_end=time(17, 0),
-                    burnout_score=0.62,
-                    performance_rating=0.78,
-                    current_load=5,
-                    is_available=True
-                ),
-                DeliveryPerson(
-                    id="driver-003",
-                    name="Carol Davis",
-                    experience_level=9,
-                    max_capacity=35,
-                    current_location=Location(latitude=40.7489, longitude=-73.9680),
-                    shift_start=time(9, 0),
-                    shift_end=time(18, 0),
-                    burnout_score=0.28,
-                    performance_rating=0.92,
-                    current_load=0,
-                    is_available=True
-                ),
-            ]
-            
-            drivers_data = [
+                # Get fairness metrics for each driver
+                drivers_data = []
+                for person in persons:
+                    fairness_metrics = await db.calculate_fairness_metrics(person.id)
+                    
+                    drivers_data.append({
+                        'id': person.id,
+                        'employee_id': f"D-{person.id[:3].upper()}",
+                        'name': person.name,
+                        'experience_level': person.experience_level,
+                        'max_capacity': person.max_capacity,
+                        'current_packages': person.current_load,
+                        'status': 'available' if person.is_available else 'unavailable',
+                        'current_location': {
+                            'lat': person.current_location.latitude,
+                            'lon': person.current_location.longitude
+                        },
+                        'completed_deliveries_today': fairness_metrics.deliveries_today if fairness_metrics else 0,
+                        'burnout_score': person.burnout_score,
+                        'performance_rating': person.performance_rating
+                    })
+                
+                return {
+                    'success': True,
+                    'data': drivers_data,
+                    'source': 'database'
+                }
+            except Exception as e:
+                print(f"Database query failed: {e}, falling back to offline data")
+        
+        # Fallback to offline data
+        if offline and offline.is_available:
+            drivers_data = offline.get_drivers(status='available')
+            return {
+                'success': True,
+                'data': drivers_data,
+                'source': 'offline',
+                'message': 'Database offline - using cached data'
+            }
+        
+        # Last resort: return mock data for testing
+        from app.models.schemas import DeliveryPerson, Location
+        from datetime import time
+        
+        mock_persons = [
+            DeliveryPerson(
+                id="driver-001",
+                name="Alice Johnson",
+                experience_level=8,
+                max_capacity=30,
+                current_location=Location(latitude=40.7128, longitude=-74.0060),
+                shift_start=time(8, 0),
+                shift_end=time(17, 0),
+                burnout_score=0.45,
+                performance_rating=0.85,
+                current_load=0,
+                is_available=True
+            ),
+            DeliveryPerson(
+                id="driver-002",
+                name="Bob Smith",
+                experience_level=6,
+                max_capacity=30,
+                current_location=Location(latitude=40.7580, longitude=-73.9855),
+                shift_start=time(8, 0),
+                shift_end=time(17, 0),
+                burnout_score=0.62,
+                performance_rating=0.78,
+                current_load=5,
+                is_available=True
+            ),
+            DeliveryPerson(
+                id="driver-003",
+                name="Carol Davis",
+                experience_level=9,
+                max_capacity=35,
+                current_location=Location(latitude=40.7489, longitude=-73.9680),
+                shift_start=time(9, 0),
+                shift_end=time(18, 0),
+                burnout_score=0.28,
+                performance_rating=0.92,
+                current_load=0,
+                is_available=True
+            ),
+        ]
+        
+        drivers_data = [
                 {
                     'id': person.id,
                     'employee_id': f"D-{person.id.upper().replace('-', '')[:3]}",

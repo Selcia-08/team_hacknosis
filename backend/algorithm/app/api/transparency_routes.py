@@ -14,6 +14,7 @@ from app.models.schemas import (
 from app.core.explainable_algorithm import ExplainableAI
 from app.services.database_service import DatabaseService
 from app.services.cache_service import CacheService
+from app.services.offline_data_service import OfflineDataService
 
 
 router = APIRouter(prefix="/api/v1/transparency", tags=["transparency"])
@@ -21,11 +22,12 @@ router = APIRouter(prefix="/api/v1/transparency", tags=["transparency"])
 # Service instances
 db_service: DatabaseService = None
 cache_service: CacheService = None
+offline_service: OfflineDataService = None
 
 
 def get_services():
     """Dependency to get services"""
-    return db_service, cache_service
+    return db_service, cache_service, offline_service
 
 
 @router.get("/driver/{driver_id}/explanation")
