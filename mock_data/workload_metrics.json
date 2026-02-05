@@ -1,0 +1,632 @@
+[
+  {
+    "person_id": "driver_001",
+    "date": "2026-02-04T00:00:00",
+    "deliveries_count": 12,
+    "total_packages": 450,
+    "total_distance": 45.5,
+    "average_difficulty": 0.6,
+    "hours_worked": 8.0
+  },
+  {
+    "person_id": "driver_001",
+    "date": "2026-02-03T00:00:00",
+    "deliveries_count": 11,
+    "total_packages": 420,
+    "total_distance": 42.0,
+    "average_difficulty": 0.55,
+    "hours_worked": 7.5
+  },
+  {
+    "person_id": "driver_001",
+    "date": "2026-02-02T00:00:00",
+    "deliveries_count": 10,
+    "total_packages": 380,
+    "total_distance": 38.5,
+    "average_difficulty": 0.5,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_001",
+    "date": "2026-02-01T00:00:00",
+    "deliveries_count": 13,
+    "total_packages": 485,
+    "total_distance": 48.0,
+    "average_difficulty": 0.65,
+    "hours_worked": 8.5
+  },
+  {
+    "person_id": "driver_001",
+    "date": "2026-01-31T00:00:00",
+    "deliveries_count": 9,
+    "total_packages": 340,
+    "total_distance": 35.0,
+    "average_difficulty": 0.45,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_001",
+    "date": "2026-01-30T00:00:00",
+    "deliveries_count": 11,
+    "total_packages": 410,
+    "total_distance": 41.0,
+    "average_difficulty": 0.58,
+    "hours_worked": 7.5
+  },
+  {
+    "person_id": "driver_001",
+    "date": "2026-01-29T00:00:00",
+    "deliveries_count": 10,
+    "total_packages": 395,
+    "total_distance": 39.5,
+    "average_difficulty": 0.52,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_002",
+    "date": "2026-02-04T00:00:00",
+    "deliveries_count": 10,
+    "total_packages": 380,
+    "total_distance": 38.2,
+    "average_difficulty": 0.5,
+    "hours_worked": 7.5
+  },
+  {
+    "person_id": "driver_002",
+    "date": "2026-02-03T00:00:00",
+    "deliveries_count": 9,
+    "total_packages": 350,
+    "total_distance": 35.0,
+    "average_difficulty": 0.48,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_002",
+    "date": "2026-02-02T00:00:00",
+    "deliveries_count": 8,
+    "total_packages": 310,
+    "total_distance": 31.5,
+    "average_difficulty": 0.42,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_002",
+    "date": "2026-02-01T00:00:00",
+    "deliveries_count": 11,
+    "total_packages": 405,
+    "total_distance": 40.0,
+    "average_difficulty": 0.55,
+    "hours_worked": 8.0
+  },
+  {
+    "person_id": "driver_002",
+    "date": "2026-01-31T00:00:00",
+    "deliveries_count": 7,
+    "total_packages": 270,
+    "total_distance": 28.0,
+    "average_difficulty": 0.38,
+    "hours_worked": 6.0
+  },
+  {
+    "person_id": "driver_002",
+    "date": "2026-01-30T00:00:00",
+    "deliveries_count": 10,
+    "total_packages": 385,
+    "total_distance": 38.5,
+    "average_difficulty": 0.52,
+    "hours_worked": 7.5
+  },
+  {
+    "person_id": "driver_002",
+    "date": "2026-01-29T00:00:00",
+    "deliveries_count": 9,
+    "total_packages": 330,
+    "total_distance": 33.0,
+    "average_difficulty": 0.45,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_003",
+    "date": "2026-02-04T00:00:00",
+    "deliveries_count": 15,
+    "total_packages": 600,
+    "total_distance": 55.0,
+    "average_difficulty": 0.7,
+    "hours_worked": 9.0
+  },
+  {
+    "person_id": "driver_003",
+    "date": "2026-02-03T00:00:00",
+    "deliveries_count": 14,
+    "total_packages": 560,
+    "total_distance": 52.0,
+    "average_difficulty": 0.68,
+    "hours_worked": 8.5
+  },
+  {
+    "person_id": "driver_003",
+    "date": "2026-02-02T00:00:00",
+    "deliveries_count": 13,
+    "total_packages": 520,
+    "total_distance": 48.5,
+    "average_difficulty": 0.65,
+    "hours_worked": 8.0
+  },
+  {
+    "person_id": "driver_003",
+    "date": "2026-02-01T00:00:00",
+    "deliveries_count": 16,
+    "total_packages": 640,
+    "total_distance": 58.0,
+    "average_difficulty": 0.72,
+    "hours_worked": 9.5
+  },
+  {
+    "person_id": "driver_003",
+    "date": "2026-01-31T00:00:00",
+    "deliveries_count": 12,
+    "total_packages": 480,
+    "total_distance": 45.0,
+    "average_difficulty": 0.62,
+    "hours_worked": 7.5
+  },
+  {
+    "person_id": "driver_003",
+    "date": "2026-01-30T00:00:00",
+    "deliveries_count": 14,
+    "total_packages": 550,
+    "total_distance": 51.0,
+    "average_difficulty": 0.67,
+    "hours_worked": 8.5
+  },
+  {
+    "person_id": "driver_003",
+    "date": "2026-01-29T00:00:00",
+    "deliveries_count": 13,
+    "total_packages": 510,
+    "total_distance": 49.0,
+    "average_difficulty": 0.64,
+    "hours_worked": 8.0
+  },
+  {
+    "person_id": "driver_004",
+    "date": "2026-02-04T00:00:00",
+    "deliveries_count": 8,
+    "total_packages": 280,
+    "total_distance": 32.0,
+    "average_difficulty": 0.4,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_004",
+    "date": "2026-02-03T00:00:00",
+    "deliveries_count": 7,
+    "total_packages": 250,
+    "total_distance": 28.5,
+    "average_difficulty": 0.35,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_004",
+    "date": "2026-02-02T00:00:00",
+    "deliveries_count": 6,
+    "total_packages": 220,
+    "total_distance": 25.0,
+    "average_difficulty": 0.3,
+    "hours_worked": 6.0
+  },
+  {
+    "person_id": "driver_004",
+    "date": "2026-02-01T00:00:00",
+    "deliveries_count": 9,
+    "total_packages": 310,
+    "total_distance": 35.0,
+    "average_difficulty": 0.45,
+    "hours_worked": 7.5
+  },
+  {
+    "person_id": "driver_004",
+    "date": "2026-01-31T00:00:00",
+    "deliveries_count": 5,
+    "total_packages": 180,
+    "total_distance": 22.0,
+    "average_difficulty": 0.25,
+    "hours_worked": 5.5
+  },
+  {
+    "person_id": "driver_004",
+    "date": "2026-01-30T00:00:00",
+    "deliveries_count": 8,
+    "total_packages": 290,
+    "total_distance": 33.0,
+    "average_difficulty": 0.42,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_004",
+    "date": "2026-01-29T00:00:00",
+    "deliveries_count": 7,
+    "total_packages": 240,
+    "total_distance": 27.0,
+    "average_difficulty": 0.32,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_005",
+    "date": "2026-02-04T00:00:00",
+    "deliveries_count": 11,
+    "total_packages": 425,
+    "total_distance": 43.0,
+    "average_difficulty": 0.58,
+    "hours_worked": 7.5
+  },
+  {
+    "person_id": "driver_005",
+    "date": "2026-02-03T00:00:00",
+    "deliveries_count": 10,
+    "total_packages": 390,
+    "total_distance": 39.5,
+    "average_difficulty": 0.54,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_005",
+    "date": "2026-02-02T00:00:00",
+    "deliveries_count": 9,
+    "total_packages": 355,
+    "total_distance": 36.0,
+    "average_difficulty": 0.5,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_005",
+    "date": "2026-02-01T00:00:00",
+    "deliveries_count": 12,
+    "total_packages": 460,
+    "total_distance": 46.5,
+    "average_difficulty": 0.62,
+    "hours_worked": 8.0
+  },
+  {
+    "person_id": "driver_005",
+    "date": "2026-01-31T00:00:00",
+    "deliveries_count": 8,
+    "total_packages": 320,
+    "total_distance": 33.0,
+    "average_difficulty": 0.48,
+    "hours_worked": 6.0
+  },
+  {
+    "person_id": "driver_005",
+    "date": "2026-01-30T00:00:00",
+    "deliveries_count": 11,
+    "total_packages": 415,
+    "total_distance": 42.0,
+    "average_difficulty": 0.56,
+    "hours_worked": 7.5
+  },
+  {
+    "person_id": "driver_005",
+    "date": "2026-01-29T00:00:00",
+    "deliveries_count": 10,
+    "total_packages": 380,
+    "total_distance": 38.5,
+    "average_difficulty": 0.52,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_006",
+    "date": "2026-02-04T00:00:00",
+    "deliveries_count": 9,
+    "total_packages": 345,
+    "total_distance": 35.5,
+    "average_difficulty": 0.48,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_006",
+    "date": "2026-02-03T00:00:00",
+    "deliveries_count": 8,
+    "total_packages": 315,
+    "total_distance": 32.0,
+    "average_difficulty": 0.44,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_006",
+    "date": "2026-02-02T00:00:00",
+    "deliveries_count": 10,
+    "total_packages": 380,
+    "total_distance": 38.5,
+    "average_difficulty": 0.52,
+    "hours_worked": 7.5
+  },
+  {
+    "person_id": "driver_006",
+    "date": "2026-02-01T00:00:00",
+    "deliveries_count": 11,
+    "total_packages": 410,
+    "total_distance": 41.5,
+    "average_difficulty": 0.56,
+    "hours_worked": 8.0
+  },
+  {
+    "person_id": "driver_006",
+    "date": "2026-01-31T00:00:00",
+    "deliveries_count": 7,
+    "total_packages": 275,
+    "total_distance": 29.0,
+    "average_difficulty": 0.40,
+    "hours_worked": 6.0
+  },
+  {
+    "person_id": "driver_006",
+    "date": "2026-01-30T00:00:00",
+    "deliveries_count": 9,
+    "total_packages": 350,
+    "total_distance": 36.0,
+    "average_difficulty": 0.50,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_006",
+    "date": "2026-01-29T00:00:00",
+    "deliveries_count": 8,
+    "total_packages": 305,
+    "total_distance": 31.5,
+    "average_difficulty": 0.46,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_007",
+    "date": "2026-02-04T00:00:00",
+    "deliveries_count": 6,
+    "total_packages": 225,
+    "total_distance": 26.0,
+    "average_difficulty": 0.32,
+    "hours_worked": 6.0
+  },
+  {
+    "person_id": "driver_007",
+    "date": "2026-02-03T00:00:00",
+    "deliveries_count": 5,
+    "total_packages": 195,
+    "total_distance": 23.0,
+    "average_difficulty": 0.28,
+    "hours_worked": 5.5
+  },
+  {
+    "person_id": "driver_007",
+    "date": "2026-02-02T00:00:00",
+    "deliveries_count": 7,
+    "total_packages": 260,
+    "total_distance": 29.5,
+    "average_difficulty": 0.38,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_007",
+    "date": "2026-02-01T00:00:00",
+    "deliveries_count": 8,
+    "total_packages": 290,
+    "total_distance": 32.0,
+    "average_difficulty": 0.42,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_007",
+    "date": "2026-01-31T00:00:00",
+    "deliveries_count": 4,
+    "total_packages": 160,
+    "total_distance": 20.0,
+    "average_difficulty": 0.24,
+    "hours_worked": 5.0
+  },
+  {
+    "person_id": "driver_007",
+    "date": "2026-01-30T00:00:00",
+    "deliveries_count": 6,
+    "total_packages": 230,
+    "total_distance": 27.0,
+    "average_difficulty": 0.34,
+    "hours_worked": 6.0
+  },
+  {
+    "person_id": "driver_007",
+    "date": "2026-01-29T00:00:00",
+    "deliveries_count": 5,
+    "total_packages": 190,
+    "total_distance": 22.5,
+    "average_difficulty": 0.28,
+    "hours_worked": 5.5
+  },
+  {
+    "person_id": "driver_008",
+    "date": "2026-02-04T00:00:00",
+    "deliveries_count": 7,
+    "total_packages": 270,
+    "total_distance": 30.0,
+    "average_difficulty": 0.38,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_008",
+    "date": "2026-02-03T00:00:00",
+    "deliveries_count": 6,
+    "total_packages": 240,
+    "total_distance": 27.5,
+    "average_difficulty": 0.34,
+    "hours_worked": 6.0
+  },
+  {
+    "person_id": "driver_008",
+    "date": "2026-02-02T00:00:00",
+    "deliveries_count": 8,
+    "total_packages": 305,
+    "total_distance": 33.0,
+    "average_difficulty": 0.42,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_008",
+    "date": "2026-02-01T00:00:00",
+    "deliveries_count": 9,
+    "total_packages": 340,
+    "total_distance": 36.0,
+    "average_difficulty": 0.48,
+    "hours_worked": 7.5
+  },
+  {
+    "person_id": "driver_008",
+    "date": "2026-01-31T00:00:00",
+    "deliveries_count": 5,
+    "total_packages": 200,
+    "total_distance": 24.0,
+    "average_difficulty": 0.30,
+    "hours_worked": 5.5
+  },
+  {
+    "person_id": "driver_008",
+    "date": "2026-01-30T00:00:00",
+    "deliveries_count": 7,
+    "total_packages": 280,
+    "total_distance": 31.5,
+    "average_difficulty": 0.40,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_008",
+    "date": "2026-01-29T00:00:00",
+    "deliveries_count": 6,
+    "total_packages": 235,
+    "total_distance": 26.5,
+    "average_difficulty": 0.32,
+    "hours_worked": 6.0
+  },
+  {
+    "person_id": "driver_009",
+    "date": "2026-02-04T00:00:00",
+    "deliveries_count": 5,
+    "total_packages": 190,
+    "total_distance": 23.0,
+    "average_difficulty": 0.28,
+    "hours_worked": 5.5
+  },
+  {
+    "person_id": "driver_009",
+    "date": "2026-02-03T00:00:00",
+    "deliveries_count": 4,
+    "total_packages": 155,
+    "total_distance": 19.5,
+    "average_difficulty": 0.22,
+    "hours_worked": 5.0
+  },
+  {
+    "person_id": "driver_009",
+    "date": "2026-02-02T00:00:00",
+    "deliveries_count": 6,
+    "total_packages": 225,
+    "total_distance": 26.5,
+    "average_difficulty": 0.32,
+    "hours_worked": 6.0
+  },
+  {
+    "person_id": "driver_009",
+    "date": "2026-02-01T00:00:00",
+    "deliveries_count": 7,
+    "total_packages": 260,
+    "total_distance": 30.0,
+    "average_difficulty": 0.38,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_009",
+    "date": "2026-01-31T00:00:00",
+    "deliveries_count": 3,
+    "total_packages": 125,
+    "total_distance": 17.0,
+    "average_difficulty": 0.18,
+    "hours_worked": 4.5
+  },
+  {
+    "person_id": "driver_009",
+    "date": "2026-01-30T00:00:00",
+    "deliveries_count": 5,
+    "total_packages": 195,
+    "total_distance": 24.0,
+    "average_difficulty": 0.30,
+    "hours_worked": 5.5
+  },
+  {
+    "person_id": "driver_009",
+    "date": "2026-01-29T00:00:00",
+    "deliveries_count": 4,
+    "total_packages": 160,
+    "total_distance": 20.5,
+    "average_difficulty": 0.24,
+    "hours_worked": 5.0
+  },
+  {
+    "person_id": "driver_010",
+    "date": "2026-02-04T00:00:00",
+    "deliveries_count": 9,
+    "total_packages": 350,
+    "total_distance": 36.0,
+    "average_difficulty": 0.50,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_010",
+    "date": "2026-02-03T00:00:00",
+    "deliveries_count": 8,
+    "total_packages": 320,
+    "total_distance": 33.5,
+    "average_difficulty": 0.46,
+    "hours_worked": 6.5
+  },
+  {
+    "person_id": "driver_010",
+    "date": "2026-02-02T00:00:00",
+    "deliveries_count": 10,
+    "total_packages": 385,
+    "total_distance": 39.0,
+    "average_difficulty": 0.54,
+    "hours_worked": 7.5
+  },
+  {
+    "person_id": "driver_010",
+    "date": "2026-02-01T00:00:00",
+    "deliveries_count": 11,
+    "total_packages": 420,
+    "total_distance": 42.5,
+    "average_difficulty": 0.58,
+    "hours_worked": 8.0
+  },
+  {
+    "person_id": "driver_010",
+    "date": "2026-01-31T00:00:00",
+    "deliveries_count": 7,
+    "total_packages": 280,
+    "total_distance": 30.0,
+    "average_difficulty": 0.42,
+    "hours_worked": 6.0
+  },
+  {
+    "person_id": "driver_010",
+    "date": "2026-01-30T00:00:00",
+    "deliveries_count": 9,
+    "total_packages": 360,
+    "total_distance": 37.5,
+    "average_difficulty": 0.52,
+    "hours_worked": 7.0
+  },
+  {
+    "person_id": "driver_010",
+    "date": "2026-01-29T00:00:00",
+    "deliveries_count": 8,
+    "total_packages": 315,
+    "total_distance": 32.5,
+    "average_difficulty": 0.48,
+    "hours_worked": 6.5
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/assignments/layout,_N_T_/assignments/calculate/layout,_N_T_/assignments/calculate/page,_N_T_/assignments/calculate"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/assignments/calculate/__PAGE__",
+    "/assignments/calculate",
+    "/assignments",
+    "/_index",
+    "/_head"
+  ]
+}

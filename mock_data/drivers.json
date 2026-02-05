@@ -1,0 +1,172 @@
+[
+  {
+    "id": "driver_001",
+    "name": "Alice Johnson",
+    "experience_level": 8,
+    "max_capacity": 200,
+    "current_location": {
+      "latitude": 40.7128,
+      "longitude": -74.0060,
+      "address": "123 Main St, New York, NY"
+    },
+    "shift_start": "08:00:00",
+    "shift_end": "17:00:00",
+    "burnout_score": 0.2,
+    "performance_rating": 0.9,
+    "current_load": 45,
+    "is_available": true
+  },
+  {
+    "id": "driver_002",
+    "name": "Bob Smith",
+    "experience_level": 5,
+    "max_capacity": 180,
+    "current_location": {
+      "latitude": 40.7580,
+      "longitude": -73.9855,
+      "address": "456 Park Ave, New York, NY"
+    },
+    "shift_start": "08:00:00",
+    "shift_end": "17:00:00",
+    "burnout_score": 0.5,
+    "performance_rating": 0.8,
+    "current_load": 60,
+    "is_available": true
+  },
+  {
+    "id": "driver_003",
+    "name": "Carol Davis",
+    "experience_level": 9,
+    "max_capacity": 220,
+    "current_location": {
+      "latitude": 40.7489,
+      "longitude": -73.9680,
+      "address": "789 Broadway, New York, NY"
+    },
+    "shift_start": "09:00:00",
+    "shift_end": "18:00:00",
+    "burnout_score": 0.1,
+    "performance_rating": 0.95,
+    "current_load": 30,
+    "is_available": true
+  },
+  {
+    "id": "driver_004",
+    "name": "David Wilson",
+    "experience_level": 3,
+    "max_capacity": 150,
+    "current_location": {
+      "latitude": 40.7614,
+      "longitude": -73.9776,
+      "address": "321 5th Ave, New York, NY"
+    },
+    "shift_start": "08:00:00",
+    "shift_end": "17:00:00",
+    "burnout_score": 0.7,
+    "performance_rating": 0.7,
+    "current_load": 85,
+    "is_available": true
+  },
+  {
+    "id": "driver_005",
+    "name": "Emma Martinez",
+    "experience_level": 7,
+    "max_capacity": 190,
+    "current_location": {
+      "latitude": 40.7282,
+      "longitude": -74.0776,
+      "address": "555 Hudson St, New York, NY"
+    },
+    "shift_start": "07:00:00",
+    "shift_end": "16:00:00",
+    "burnout_score": 0.3,
+    "performance_rating": 0.85,
+    "current_load": 50,
+    "is_available": true
+  },
+  {
+    "id": "driver_006",
+    "name": "Frank Thompson",
+    "experience_level": 6,
+    "max_capacity": 175,
+    "current_location": {
+      "latitude": 40.7505,
+      "longitude": -73.9934,
+      "address": "200 West End Ave, NY"
+    },
+    "shift_start": "08:00:00",
+    "shift_end": "17:00:00",
+    "burnout_score": 0.4,
+    "performance_rating": 0.82,
+    "current_load": 70,
+    "is_available": true
+  },
+  {
+    "id": "driver_007",
+    "name": "Grace Lee",
+    "experience_level": 4,
+    "max_capacity": 160,
+    "current_location": {
+      "latitude": 40.7589,
+      "longitude": -73.9851,
+      "address": "100 Central Park West, NY"
+    },
+    "shift_start": "09:00:00",
+    "shift_end": "18:00:00",
+    "burnout_score": 0.6,
+    "performance_rating": 0.75,
+    "current_load": 90,
+    "is_available": false
+  },
+  {
+    "id": "driver_008",
+    "name": "Henry Brown",
+    "experience_level": 10,
+    "max_capacity": 250,
+    "current_location": {
+      "latitude": 40.7411,
+      "longitude": -73.9897,
+      "address": "800 8th Ave, New York, NY"
+    },
+    "shift_start": "06:00:00",
+    "shift_end": "15:00:00",
+    "burnout_score": 0.15,
+    "performance_rating": 0.98,
+    "current_load": 25,
+    "is_available": true
+  },
+  {
+    "id": "driver_009",
+    "name": "Isabel Garcia",
+    "experience_level": 2,
+    "max_capacity": 130,
+    "current_location": {
+      "latitude": 40.7306,
+      "longitude": -73.9352,
+      "address": "900 Queens Blvd, NY"
+    },
+    "shift_start": "10:00:00",
+    "shift_end": "19:00:00",
+    "burnout_score": 0.8,
+    "performance_rating": 0.65,
+    "current_load": 100,
+    "is_available": true
+  },
+  {
+    "id": "driver_010",
+    "name": "Jack Anderson",
+    "experience_level": 6,
+    "max_capacity": 185,
+    "current_location": {
+      "latitude": 40.7690,
+      "longitude": -73.9818,
+      "address": "1000 Amsterdam Ave, NY"
+    },
+    "shift_start": "08:00:00",
+    "shift_end": "17:00:00",
+    "burnout_score": 0.35,
+    "performance_rating": 0.88,
+    "current_load": 55,
+    "is_available": true
+  }
+]
